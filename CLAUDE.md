@@ -99,5 +99,7 @@
 - `assets/js/motion.js` — Tier 1 모션 (리빌·패럴랙스·자기력·상하이동·커서·단어 분해)
 - `assets/js/motion2.js` — Tier 2 모션 (GSAP ScrollTrigger + Lenis: 히어로 스크럽·프로세스 진행선·티커 속도·호버 이미지) — 가드로 감싸 미로드 시 Tier 1만 동작
 - `admin/` — 관리자(PHP). 스타일은 `admin/assets/css/admin.css` 한 파일, 토큰은 `tokens.css` 를 그대로 읽는다. 위 금지 조항이 관리자에도 적용된다
-- `admin/lib/publisher.php` + `admin/templates/` — 인사이트 정적 생성. 공개 아티클 마크업을 바꾸려면 `insights/*/index.html` 이 아니라 여기를 고치고 '전체 재발행' 한다
+- `inc/layout.php` — **모든 공개 페이지의 공통부**: `<head>` 공통(GA4·GTM·뷰포트·CSS) · 상단 메뉴 · 푸터 · 스크립트 · `ASSET_VER`(CSS·JS 캐시 버전 한 곳). 메뉴·푸터·태그는 여기만 고친다
+- 공개 페이지 = 폴더별 `index.php`. 파일에는 `$page`(고유 메타·현재 메뉴·추가 CSS)와 본문만 있다. 새 페이지도 같은 형식으로 만든다
+- `admin/lib/publisher.php` + `admin/templates/` — 인사이트 발행. 글마다 `insights/*/index.php` 를 쓰고 공통부는 `inc/layout.php` 를 실행 시점에 불러온다. 아티클 본문 마크업을 바꿀 때만 템플릿을 고치고 '전체 재발행' 한다(메뉴·푸터 변경은 재발행 불필요)
 - `api/` — 공개 엔드포인트(상담 폼 접수 · 방문 비컨) · DB 래퍼. 자격증명은 `api/config.local.php`(Git 제외)에만

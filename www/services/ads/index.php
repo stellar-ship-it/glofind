@@ -1,28 +1,14 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MDFZTVQ5');</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9BMDKGVHF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-W9BMDKGVHF');
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.ico" sizes="any">
+<?php
+$page = [
+    'current' => 'services',
+    'css_end' => ['css/pages/services.css'],
+    'meta' => <<<'META'
   <title>디지털 광고 운영 — Google · Meta · LinkedIn 퍼포먼스 마케팅 | Glofind</title>
   <meta name="description" content="Google Search·Display, Meta, LinkedIn 광고를 통합 운영합니다. B2B 글로벌 퍼넬에 최적화된 광고 전략으로 리드 비용을 낮춥니다.">
   <meta property="og:title" content="디지털 광고 운영 — Glofind">
   <meta property="og:description" content="Google Search·Display, Meta, LinkedIn 광고를 통합 운영합니다. B2B 글로벌 퍼넬에 최적화된 광고 전략으로 리드 비용을 낮춥니다.">
   <meta property="og:url" content="https://glo-find.com/services/ads/">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#191F28">
   <link rel="canonical" href="https://glo-find.com/services/ads/">
 
   <script type="application/ld+json">
@@ -36,52 +22,11 @@
     ]
   }
   </script>
-
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20260911g">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20260914k">
-  <link rel="stylesheet" href="/assets/css/motion.css?v=20260911g">
-  <link rel="stylesheet" href="/assets/css/pages/services.css?v=20260914h">
-</head>
-<body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDFZTVQ5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
-<a href="#main" class="sr-only">본문으로 건너뛰기</a>
-
-<nav id="nav" aria-label="주 내비게이션">
-  <div class="container">
-    <div class="nav-inner">
-
-      <a href="/" class="nav-logo" aria-label="Glofind 홈으로">
-        <img src="/assets/images/logo-light.webp" alt="Glofind" width="131" height="30">
-      </a>
-
-      <div class="nav-menu" id="nav-menu">
-        <ul class="nav-links">
-          <li><a href="/about/">About</a></li>
-          <li class="nav-has-dropdown">
-            <a href="/services/" aria-current="page">Services</a>
-            <div class="nav-dropdown">
-              <a href="/services/gtm/">해외 진출 전략 수립</a>
-              <a href="/services/seo-geo-aeo/">SEO · GEO · AEO</a>
-              <a href="/services/media/">브랜드 미디어 운영</a>
-              <a href="/services/influencer/">인플루언서 캠페인</a>
-              <a href="/services/ads/">퍼포먼스 광고</a>
-            </div>
-          </li>
-          <li><a href="/cases/">Cases</a></li>
-          <li><a href="/insights/">Insights</a></li>
-        </ul>
-        <a href="/#contact" class="btn btn--line nav-cta">전략 상담 신청</a>
-      </div>
-
-      <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
-        <span></span><span></span><span></span>
-      </button>
-
-    </div>
-  </div>
-</nav>
-
+META,
+];
+require dirname(__DIR__, 2) . '/inc/layout.php';
+layout_head($page);
+?>
 <main id="main">
 
 <section class="page-hero" aria-labelledby="page-h1">
@@ -257,68 +202,4 @@
 </section>
 
 </main>
-
-
-<footer role="contentinfo">
-  <div class="container">
-    <p class="footer__display" aria-hidden="true">Find<i>.</i> Enter<i>.</i> Grow<i>.</i></p>
-
-    <div class="footer__grid">
-
-      <div class="footer__brand">
-        <a href="/" aria-label="Glofind 홈으로">
-          <img src="/assets/images/logo-dark.webp" alt="Glofind" width="81" height="32">
-        </a>
-        <p class="footer__tag">Find. Enter. Grow.</p>
-        <p>수출기업의 해외 마케팅을 전략부터 실행까지 책임지는 글로벌 B2B 마케팅 에이전시</p>
-      </div>
-
-      <div class="footer__col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="/services/gtm/">해외 진출 전략 수립</a></li>
-          <li><a href="/services/seo-geo-aeo/">SEO · GEO · AEO</a></li>
-          <li><a href="/services/media/">브랜드 미디어 운영</a></li>
-          <li><a href="/services/ads/">퍼포먼스 광고</a></li>
-          <li><a href="/services/influencer/">인플루언서 캠페인</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/cases/">Cases</a></li>
-          <li><a href="/insights/">Insights</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:hetos@glo-find.com">hetos@glo-find.com</a></li>
-          <li>평일 09:00–18:00 KST</li>
-        </ul>
-      </div>
-
-    </div>
-
-    <div class="footer__legal">
-      <span>글로파인드</span><span>대표 · 강정규</span><span>사업자등록번호 · 537-23-01567</span><span>주소 · 인천광역시 서해구 중봉대로586번길 22, 3906호</span><span>이메일 · <a href="mailto:hetos@glo-find.com">hetos@glo-find.com</a></span><span>개인정보보호책임자 · 강정규</span>
-    </div>
-    <div class="footer__bottom">
-      <p>© 2026 글로파인드. All rights reserved.</p>
-      <p><a href="/privacy/">개인정보처리방침</a></p>
-    </div>
-  </div>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="/assets/js/site.js?v=20261020a"></script>
-<script src="/assets/js/motion.js?v=20260911g"></script>
-<script src="/assets/js/motion2.js?v=20260911g"></script>
-</body>
-</html>
+<?php layout_foot($page); ?>

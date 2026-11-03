@@ -11,24 +11,7 @@ $graph = [
 $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/images/og-home.jpg';
 ?>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MDFZTVQ5');</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9BMDKGVHF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-W9BMDKGVHF');
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.ico" sizes="any">
+<?php ob_start(); ?>
   <title>Insights — 글로벌 B2B 마케팅 인사이트 | Glofind</title>
   <meta name="description" content="<?= $e($desc) ?>">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -40,7 +23,6 @@ $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/imag
   <meta property="og:url" content="<?= SITE_URL ?>/insights/">
   <meta property="og:image" content="<?= $e($ogImg) ?>">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#191F28">
   <link rel="canonical" href="<?= SITE_URL ?>/insights/">
 
   <script type="application/ld+json">
@@ -48,12 +30,7 @@ $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/imag
 
   </script>
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=<?= PUB_ASSET_VER['tokens'] ?>">
-  <link rel="stylesheet" href="/assets/css/site.css?v=<?= PUB_ASSET_VER['site'] ?>">
-  <link rel="stylesheet" href="/assets/css/pages/insights.css?v=<?= PUB_ASSET_VER['insights'] ?>">
-  <link rel="stylesheet" href="/assets/css/motion.css?v=<?= PUB_ASSET_VER['motion'] ?>">
-</head>
-<?= pub_partial('index-top') ?>
+<?php $META = ob_get_clean(); ob_start(); ?>
 <main id="main">
 
 <section class="page-hero" aria-labelledby="page-h1">
@@ -109,4 +86,7 @@ $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/imag
   </div>
 </section>
 
-<?= pub_partial('index-bottom') ?>
+<?= pub_partial('index-end') ?>
+<?php
+$MAIN = ob_get_clean();
+$PAGE = ['current' => 'insights', 'css_mid' => ['pages/insights.css'], 'meta' => $META, 'after' => pub_partial('index-script')];

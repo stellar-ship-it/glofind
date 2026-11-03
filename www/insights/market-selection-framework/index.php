@@ -1,22 +1,11 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MDFZTVQ5');</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9BMDKGVHF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-W9BMDKGVHF');
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <title>해외 시장 선정 5단계 프레임워크 | Glofind</title>
+<?php
+$page = array (
+  'current' => 'insights',
+  'css_mid' => 
+  array (
+    0 => 'pages/insights.css',
+  ),
+  'meta' => '  <title>해외 시장 선정 5단계 프레임워크 | Glofind</title>
   <meta name="description" content="해외 시장 선정을 감이 아니라 스코어링으로 결정하는 5단계 프레임워크. 시장 매력도와 진입 난이도 2축, 가중치 평가표, 무료 데이터 소스, 숏리스트 소액 검증까지 실무 순서로 정리했습니다.">
   <meta name="keywords" content="해외 시장 선정, 해외진출 전략, 수출 시장 조사, 시장 우선순위, 진출 국가 선정, B2B 해외진출, 해외 시장 조사 방법">
   <meta name="author" content="글로파인드 전략팀">
@@ -34,7 +23,6 @@
   <meta name="twitter:title" content="해외 시장 선정 5단계 프레임워크 — 감이 아니라 점수로 정하는 법">
   <meta name="twitter:description" content="해외 시장 선정을 감이 아니라 스코어링으로 결정하는 5단계 프레임워크. 시장 매력도와 진입 난이도 2축, 가중치 평가표, 무료 데이터 소스, 숏리스트 소액 검증까지 실무 순서로 정리했습니다.">
   <meta name="twitter:image" content="https://glo-find.com/assets/images/insights/market-selection-framework-hero.webp">
-  <meta name="theme-color" content="#191F28">
   <link rel="canonical" href="https://glo-find.com/insights/market-selection-framework/">
 
   <script type="application/ld+json">
@@ -176,51 +164,29 @@
 }
   </script>
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20260911g">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20260914k">
-  <link rel="stylesheet" href="/assets/css/pages/insights.css?v=20260911g">
-  <link rel="stylesheet" href="/assets/css/motion.css?v=20260911g">
-</head>
-<body>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MDFZTVQ5" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
-<a href="#main" class="sr-only">본문으로 건너뛰기</a>
-
-<nav id="nav" aria-label="주 내비게이션">
-  <div class="container">
-    <div class="nav-inner">
-
-      <a href="/" class="nav-logo" aria-label="Glofind 홈으로">
-        <img src="/assets/images/logo-light.webp" alt="Glofind" width="131" height="30">
-      </a>
-
-      <div class="nav-menu" id="nav-menu">
-        <ul class="nav-links">
-          <li><a href="/about/">About</a></li>
-          <li class="nav-has-dropdown">
-            <a href="/services/">Services</a>
-            <div class="nav-dropdown">
-              <a href="/services/gtm/">해외 진출 전략 수립</a>
-              <a href="/services/seo-geo-aeo/">SEO · GEO · AEO</a>
-              <a href="/services/media/">브랜드 미디어 운영</a>
-              <a href="/services/influencer/">인플루언서 캠페인</a>
-              <a href="/services/ads/">퍼포먼스 광고</a>
-            </div>
-          </li>
-          <li><a href="/cases/">Cases</a></li>
-          <li><a href="/insights/" aria-current="page">Insights</a></li>
-        </ul>
-        <a href="/#contact" class="btn btn--line nav-cta">전략 상담 신청</a>
-      </div>
-
-      <button class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
-        <span></span><span></span><span></span>
-      </button>
-
-    </div>
-  </div>
-</nav>
-
+',
+  'after' => '<script>
+/* 목차 현재 위치 표시 — 라이브러리 없음 */
+(function () {
+  var links = document.querySelectorAll(\'#toc a[href^="#"]\');
+  if (!links.length || !(\'IntersectionObserver\' in window)) return;
+  var map = new Map();
+  links.forEach(function (l) { var t = document.querySelector(l.getAttribute(\'href\')); if (t) map.set(t, l); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) { l.removeAttribute(\'aria-current\'); });
+      map.get(e.target).setAttribute(\'aria-current\', \'true\');
+    });
+  }, { rootMargin: \'-20% 0px -70% 0px\' });
+  map.forEach(function (_, t) { io.observe(t); });
+})();
+</script>
+',
+);
+require dirname(__DIR__, 2) . '/inc/layout.php';
+layout_head($page);
+?>
 <main id="main">
 <article>
 
@@ -378,84 +344,4 @@
 </section>
 
 </main>
-
-<footer role="contentinfo">
-  <div class="container">
-    <p class="footer__display" aria-hidden="true">Find<i>.</i> Enter<i>.</i> Grow<i>.</i></p>
-
-    <div class="footer__grid">
-
-      <div class="footer__brand">
-        <a href="/" aria-label="Glofind 홈으로">
-          <img src="/assets/images/logo-dark.webp" alt="Glofind" width="81" height="32">
-        </a>
-        <p class="footer__tag">Find. Enter. Grow.</p>
-        <p>수출기업의 해외 마케팅을 전략부터 실행까지 책임지는 글로벌 B2B 마케팅 에이전시</p>
-      </div>
-
-      <div class="footer__col">
-        <h4>Services</h4>
-        <ul>
-          <li><a href="/services/gtm/">해외 진출 전략 수립</a></li>
-          <li><a href="/services/seo-geo-aeo/">SEO · GEO · AEO</a></li>
-          <li><a href="/services/media/">브랜드 미디어 운영</a></li>
-          <li><a href="/services/ads/">퍼포먼스 광고</a></li>
-          <li><a href="/services/influencer/">인플루언서 캠페인</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/cases/">Cases</a></li>
-          <li><a href="/insights/">Insights</a></li>
-          <li><a href="/#contact">Contact</a></li>
-        </ul>
-      </div>
-
-      <div class="footer__col">
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="mailto:hetos@glo-find.com">hetos@glo-find.com</a></li>
-          <li>평일 09:00–18:00 KST</li>
-        </ul>
-      </div>
-
-    </div>
-
-    <div class="footer__legal">
-      <span>글로파인드</span><span>대표 · 강정규</span><span>사업자등록번호 · 537-23-01567</span><span>주소 · 인천광역시 서해구 중봉대로586번길 22, 3906호</span><span>이메일 · <a href="mailto:hetos@glo-find.com">hetos@glo-find.com</a></span><span>개인정보보호책임자 · 강정규</span>
-    </div>
-    <div class="footer__bottom">
-      <p>© 2026 글로파인드. All rights reserved.</p>
-      <p><a href="/privacy/">개인정보처리방침</a></p>
-    </div>
-  </div>
-</footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="/assets/js/site.js?v=20261020a"></script>
-<script src="/assets/js/motion.js?v=20260911g"></script>
-<script src="/assets/js/motion2.js?v=20260911g"></script>
-<script>
-/* 목차 현재 위치 표시 — 라이브러리 없음 */
-(function () {
-  var links = document.querySelectorAll('#toc a[href^="#"]');
-  if (!links.length || !('IntersectionObserver' in window)) return;
-  var map = new Map();
-  links.forEach(function (l) { var t = document.querySelector(l.getAttribute('href')); if (t) map.set(t, l); });
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      links.forEach(function (l) { l.removeAttribute('aria-current'); });
-      map.get(e.target).setAttribute('aria-current', 'true');
-    });
-  }, { rootMargin: '-20% 0px -70% 0px' });
-  map.forEach(function (_, t) { io.observe(t); });
-})();
-</script>
-</body>
-</html>
+<?php layout_foot($page); ?>

@@ -1,8 +1,8 @@
 <?php
-/* 정적 발행기 — DB 의 insights 를 기존 정적 페이지와 같은 마크업으로 렌더링해 파일로 쓴다.
-   왜 동적 렌더링이 아니라 정적 생성인가: 공개 사이트는 Vercel(정적) → 카페24 로 옮겨도 그대로 정적으로 두기 위해서다.
-   발행 시점에만 PHP 가 돌고, 방문자는 HTML 파일을 받는다. */
-const PUB_ASSET_VER = ['tokens' => '20260911g', 'site' => '20260914k', 'insights' => '20260911g', 'motion' => '20260911g'];
+/* 발행기 — DB 의 insights 를 글마다 index.php 로 쓴다.
+   파일에는 글 고유의 메타·본문만 들어가고, <head> 공통부·메뉴·푸터·스크립트는 /inc/layout.php 를 실행 시점에 불러온다.
+   그래서 메뉴·푸터·태그를 고쳐도 재발행할 필요가 없다. 재발행은 글 내용·목록·사이트맵이 바뀔 때만 한다. */
+require_once SITE_ROOT . '/inc/layout.php';
 const PUB_STATIC_PAGES = [
     ['/', '1.0', 'weekly'], ['/about/', '0.8', 'monthly'], ['/cases/', '0.8', 'monthly'], ['/services/', '0.9', 'monthly'],
     ['/services/gtm/', '0.8', 'monthly'], ['/services/seo-geo-aeo/', '0.8', 'monthly'], ['/services/media/', '0.8', 'monthly'],
@@ -61,15 +61,23 @@ function pub_related(array $self, array $all, int $n = 3): array {
     return array_slice(array_merge($same, $others), 0, $n);
 }
 
-function pub_render_article(array $row, array $all): string {
-    $a = pub_prepare($row);
-    $related = pub_related($a, $all);
-    ob_start();
-    include __DIR__ . '/../templates/article.php';
-    return ob_get_clean();
+/* 템플릿이 만든 $PAGE·$MAIN 을 파일용 PHP 소스($mode='php') 또는 바로 볼 HTML($mode='html', 관리자 미리보기)로 낸다 */
+function pub_output(array $page, string $main, string $mode, int $depth): string {
+    if ($mode === 'html') return layout_render($page, $main);
+    $root = $depth > 1 ? "dirname(__DIR__, $depth)" : 'dirname(__DIR__)';
+    return "<?php\n\$page = " . var_export($page, true) . ";\nrequire $root . '/inc/layout.php';\nlayout_head(\$page);\n?>\n"
+         . str_replace('<?', '&lt;?', $main)   // 본문에 섞인 PHP 여는 태그가 실행되지 않게
+         . "<?php layout_foot(\$page); ?>\n";
 }
 
-function pub_render_index(array $all, array $categories): string {
+function pub_render_article(array $row, array $all, string $mode = 'html'): string {
+    $a = pub_prepare($row);
+    $related = pub_related($a, $all);
+    include __DIR__ . '/../templates/article.php';
+    return pub_output($PAGE, $MAIN, $mode, 2);
+}
+
+function pub_render_index(array $all, array $categories, string $mode = 'html'): string {
     $featured = null;
     foreach ($all as $a) if (!empty($a['is_featured'])) { $featured = $a; break; }
     if (!$featured && $all) $featured = $all[0];
@@ -77,9 +85,8 @@ function pub_render_index(array $all, array $categories): string {
     $counts = [];
     foreach ($all as $a) $counts[$a['category']] = ($counts[$a['category']] ?? 0) + 1;
     $cats = array_values(array_unique(array_merge($categories, array_keys($counts))));
-    ob_start();
     include __DIR__ . '/../templates/insights-index.php';
-    return ob_get_clean();
+    return pub_output($PAGE, $MAIN, $mode, 1);
 }
 
 function pub_render_sitemap(array $all): string {
@@ -107,15 +114,23 @@ function pub_published(Database $db): array {
 function publish_all(Database $db): array {
     $all = pub_published($db);
     $written = [];
-    foreach ($all as $a) $written[] = pub_write('insights/' . $a['slug'] . '/index.html', pub_render_article($a, $all));
+    foreach ($all as $a) { $written[] = pub_write('insights/' . $a['slug'] . '/index.php', pub_render_article($a, $all, 'php')); pub_remove_legacy('insights/' . $a['slug']); }
     foreach ($db->all('SELECT slug FROM insights WHERE is_published = 0') as $d) pub_unpublish_file($d['slug']);
-    $written[] = pub_write('insights/index.html', pub_render_index($all, insight_categories($db)));
+    $written[] = pub_write('insights/index.php', pub_render_index($all, insight_categories($db), 'php'));
+    pub_remove_legacy('insights');
     $written[] = pub_write('sitemap.xml', pub_render_sitemap($all));
     return $written;
 }
 
 function pub_unpublish_file(string $slug): void {
     if (!preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $slug)) return;
-    $f = SITE_ROOT . '/insights/' . $slug . '/index.html';
-    if (file_exists($f)) { @unlink($f); @rmdir(dirname($f)); }
+    $dir = SITE_ROOT . '/insights/' . $slug;
+    foreach (['index.php', 'index.html'] as $f) if (file_exists("$dir/$f")) @unlink("$dir/$f");
+    if (is_dir($dir)) @rmdir($dir);
+}
+
+/* 정적 발행 시절의 index.html 이 남아 있으면 지운다 (index.php 와 함께 있으면 옛 파일이 보일 수 있다) */
+function pub_remove_legacy(string $relDir): void {
+    $f = SITE_ROOT . '/' . trim($relDir, '/') . '/index.html';
+    if (file_exists($f)) @unlink($f);
 }

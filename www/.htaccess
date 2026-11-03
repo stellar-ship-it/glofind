@@ -1,10 +1,10 @@
-# 카페24(Apache) 이전용 — Vercel 에서는 .vercelignore 로 제외된다.
+# 카페24(Apache) — 공개 페이지는 폴더별 index.php, 공통 head·메뉴·푸터는 /inc/layout.php
 Options -Indexes
-DirectoryIndex index.html index.php
+DirectoryIndex index.php index.html
 RewriteEngine On
 
 # 소스·설정·문서 직접 접근 차단
-RewriteRule ^(\.git|admin/(lib|templates)) - [F]
+RewriteRule ^(\.git|inc/|admin/(lib|templates)) - [F]
 <FilesMatch "^(config\.local\.php|CLAUDE\.md|README-handoff\.md|\.gitignore|\.vercelignore|vercel\.json)$">
     <IfModule mod_authz_core.c>
         Require all denied
@@ -15,11 +15,12 @@ RewriteRule ^(\.git|admin/(lib|templates)) - [F]
     </IfModule>
 </FilesMatch>
 
-# 옛 .html 주소 → 확장자 없는 폴더 주소로 301
-# (IS_SUBREQ: DirectoryIndex 가 내부적으로 index.html 을 찾는 서브요청에는 적용하지 않아 무한 루프를 막는다)
-RewriteCond %{IS_SUBREQ} false
-RewriteRule ^index\.html$ / [R=301,L]
-RewriteCond %{IS_SUBREQ} false
-RewriteRule ^(services|insights)/index\.html$ /$1/ [R=301,L]
+# 폴더 안 index.php·index.html 을 직접 부르면 폴더 주소로 301
+# (THE_REQUEST: 방문자가 실제로 보낸 요청줄만 본다 — DirectoryIndex 의 내부 처리에는 걸리지 않아 무한 루프가 없다)
+RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*/)?)index\.(?:php|html)[?\s]
+RewriteRule ^ /%1 [R=301,L]
+
+# 옛 주소 → 현재 주소
+RewriteRule ^services/research/?$ /services/gtm/ [R=301,L]
 RewriteCond %{IS_SUBREQ} false
 RewriteRule ^(.+)\.html$ /$1/ [R=301,L]

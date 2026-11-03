@@ -1,0 +1,21 @@
+<script>
+/* 카테고리 필터 — 라이브러리 없음 */
+(function () {
+  var tabs = document.querySelectorAll('.ins-filter [role="tab"]');
+  var items = document.querySelectorAll('.ins-feature[data-cat], .ins-card[data-cat]');
+  var count = document.getElementById('ins-count');
+  if (!tabs.length) return;
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      var c = t.dataset.cat, n = 0;
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      items.forEach(function (el) {
+        var show = c === 'all' || el.dataset.cat === c;
+        el.hidden = !show;
+        if (show) { n++; el.classList.add('is-in'); }
+      });
+      if (count) count.textContent = n;
+    });
+  });
+})();
+</script>

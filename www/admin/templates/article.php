@@ -16,24 +16,7 @@ $graph = [
 if ($a['faq']) $graph[] = ['@type' => 'FAQPage', '@id' => $url . '#faq', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => pub_text($f['a'])]], $a['faq'])];
 $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 ?>
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-  })(window,document,'script','dataLayer','GTM-MDFZTVQ5');</script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9BMDKGVHF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-W9BMDKGVHF');
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="/favicon.ico" sizes="any">
+<?php ob_start(); ?>
   <title><?= $e($a['meta_title'] ?: $a['title']) ?> | Glofind</title>
   <meta name="description" content="<?= $e($a['description']) ?>">
   <meta name="keywords" content="<?= $e($a['keywords']) ?>">
@@ -52,7 +35,6 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
   <meta name="twitter:title" content="<?= $e($a['title']) ?>">
   <meta name="twitter:description" content="<?= $e($a['description']) ?>">
   <meta name="twitter:image" content="<?= $e($img) ?>">
-  <meta name="theme-color" content="#191F28">
   <link rel="canonical" href="<?= $e($url) ?>">
 
   <script type="application/ld+json">
@@ -60,12 +42,7 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 
   </script>
 
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=<?= PUB_ASSET_VER['tokens'] ?>">
-  <link rel="stylesheet" href="/assets/css/site.css?v=<?= PUB_ASSET_VER['site'] ?>">
-  <link rel="stylesheet" href="/assets/css/pages/insights.css?v=<?= PUB_ASSET_VER['insights'] ?>">
-  <link rel="stylesheet" href="/assets/css/motion.css?v=<?= PUB_ASSET_VER['motion'] ?>">
-</head>
-<?= pub_partial('site-top') ?>
+<?php $META = ob_get_clean(); ob_start(); ?>
 <main id="main">
 <article>
 
@@ -161,4 +138,7 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
   </div>
 </section>
 
-<?= pub_partial('article-bottom') ?>
+<?= pub_partial('article-end') ?>
+<?php
+$MAIN = ob_get_clean();
+$PAGE = ['current' => 'insights', 'css_mid' => ['pages/insights.css'], 'meta' => $META, 'after' => pub_partial('article-script')];

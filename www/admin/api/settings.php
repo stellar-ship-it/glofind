@@ -16,7 +16,7 @@ try {
         $db->setSetting('notify_email', $email);
         $db->setSetting('categories', implode("\n", $cats));
         $all = pub_published($db);
-        pub_write('insights/index.html', pub_render_index($all, $cats));
+        pub_write('insights/index.php', pub_render_index($all, $cats, 'php'));
         json_out(['ok' => true]);
     }
     if ($action === 'test_mail') {
