@@ -2,7 +2,7 @@
 $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 $url = pub_url($a['slug']); $img = pub_abs($a['hero_image']); $pub = pub_date_iso($a['published_at']); $mod = pub_date_iso($a['updated_at'] ?: $a['published_at']);
 $graph = [
-  ['@type' => 'Organization', '@id' => SITE_URL . '/#organization', 'name' => '글로파인드', 'alternateName' => 'Glofind', 'url' => SITE_URL . '/', 'logo' => SITE_URL . '/assets/images/logo-light.webp', 'email' => 'hello@glofind.co', 'description' => 'B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.', 'sameAs' => ['https://www.linkedin.com/company/glofind']],
+  ['@type' => 'Organization', '@id' => SITE_URL . '/#organization', 'name' => '글로파인드', 'alternateName' => 'Glofind', 'url' => SITE_URL . '/', 'logo' => SITE_URL . '/assets/images/logo-light.webp', 'email' => 'hetos@glo-find.com', 'description' => 'B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.', 'sameAs' => ['https://www.linkedin.com/company/glofind']],
   ['@type' => 'WebSite', '@id' => SITE_URL . '/#website', 'url' => SITE_URL . '/', 'name' => 'Glofind', 'publisher' => ['@id' => SITE_URL . '/#organization'], 'inLanguage' => 'ko-KR'],
   ['@type' => 'BreadcrumbList', '@id' => $url . '#breadcrumb', 'itemListElement' => [
     ['@type' => 'ListItem', 'position' => 1, 'name' => '홈', 'item' => SITE_URL . '/'],
@@ -20,6 +20,18 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MDFZTVQ5');</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9BMDKGVHF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-W9BMDKGVHF');
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <title><?= $e($a['meta_title'] ?: $a['title']) ?> | Glofind</title>
@@ -57,9 +69,6 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 <main id="main">
 <article>
 
-<!-- ============================================================
-     01. PAGE HERO — 8:4 · 크럼 / 카테고리 라벨 + 제목 좌 / 메타 + 한 줄 답변 우
-     ============================================================ -->
 <section class="page-hero" aria-labelledby="page-h1">
   <div class="container">
     <nav class="page-hero__crumb" aria-label="breadcrumb">
@@ -83,9 +92,6 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
   </div>
 </section>
 
-<!-- ============================================================
-     02. HERO MEDIA — 컨테이너 폭 21:9
-     ============================================================ -->
 <div class="ins-hero">
   <div class="container">
     <figure class="ins-hero__fig reveal-media">
@@ -94,9 +100,6 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
   </div>
 </div>
 
-<!-- ============================================================
-     03. BODY — 3:8 · 좌 스티키 목차 / 우 본문 (.legal / .prose 재사용)
-     ============================================================ -->
 <section class="legal" aria-label="본문">
   <div class="container">
     <div class="legal__grid">
@@ -148,9 +151,6 @@ $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 
 </article>
 
-<!-- ============================================================
-     04. RELATED — 3열 카드 · 쿨 그레이
-     ============================================================ -->
 <section class="ins-related" aria-labelledby="rel-heading">
   <div class="container">
     <div class="ins-related__head">

@@ -15,6 +15,18 @@ $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/imag
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-MDFZTVQ5');</script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-W9BMDKGVHF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-W9BMDKGVHF');
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <title>Insights — 글로벌 B2B 마케팅 인사이트 | Glofind</title>
@@ -44,9 +56,6 @@ $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/imag
 <?= pub_partial('index-top') ?>
 <main id="main">
 
-<!-- ============================================================
-     01. PAGE HERO — 크럼 / 제목 좌 / 리드 우 / 카테고리 필터
-     ============================================================ -->
 <section class="page-hero" aria-labelledby="page-h1">
   <div class="container">
     <nav class="page-hero__crumb" aria-label="breadcrumb">
@@ -69,9 +78,6 @@ $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/imag
 </section>
 
 <?php if ($featured): ?>
-<!-- ============================================================
-     02. FEATURED — 7:5 · 사진 좌 / 본문 우
-     ============================================================ -->
 <section class="ins-featured" aria-labelledby="featured-h">
   <div class="container">
     <p class="label reveal">Featured</p>
@@ -89,9 +95,6 @@ $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/imag
 </section>
 <?php endif; ?>
 
-<!-- ============================================================
-     03. ALL ARTICLES — 헤어라인 3열 격자 (≤1023 1열) · 쿨 그레이
-     ============================================================ -->
 <section class="ins-list" aria-labelledby="articles-h">
   <div class="container">
     <div class="ins-list__head">

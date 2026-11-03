@@ -214,7 +214,7 @@
         })
         .catch(err => {
           if (btn) btn.disabled = false;
-          if (note) { note.textContent = (err.message || '전송에 실패했습니다.') + ' hello@glofind.co 로 보내주셔도 됩니다.'; note.classList.add('is-error'); }
+          if (note) { note.textContent = (err.message || '전송에 실패했습니다.') + ' hetos@glo-find.com 로 보내주셔도 됩니다.'; note.classList.add('is-error'); }
           else alert(err.message || '전송에 실패했습니다.');
         });
     });
