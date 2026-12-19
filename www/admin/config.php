@@ -21,6 +21,7 @@ function require_admin_auth(): void {
         header('Location: login.php?timeout=1'); exit;
     }
     $_SESSION['admin_last_activity'] = time();
+    try { get_db()->migrate(); } catch (Throwable $e) { error_log('[admin] migrate: ' . $e->getMessage()); }
 }
 
 function is_api_request(): bool {

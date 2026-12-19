@@ -8,3 +8,6 @@ dev/data/
 dev/uploads-local/
 www/assets/uploads/*
 !www/assets/uploads/.htaccess
+
+# 서버 DB 자격증명 — Git 제외
+www/api/config.local.php

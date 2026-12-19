@@ -35,7 +35,7 @@ ob_start();
   </div>
   <div class="card__body form-grid">
     <div class="field span-2"><label for="title">제목<i>*</i></label><input type="text" id="title" value="<?= $v('title') ?>" placeholder="예) 2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략" required></div>
-    <div class="field span-2"><label for="meta_title">검색 결과 제목 (title 태그)</label><input type="text" id="meta_title" value="<?= $v('meta_title') ?>" placeholder="비우면 제목을 그대로 씁니다. 60자 안팎으로 검색 결과용 문구를 따로 쓸 때"></div>
+    <div class="field span-2"><label for="meta_title">검색 결과 제목 (title 태그) <span class="count" data-len="meta_title,title" data-min="10" data-max="40"></span></label><input type="text" id="meta_title" value="<?= $v('meta_title') ?>" placeholder="비우면 제목을 그대로 씁니다. 한글 40자 안팎으로 검색 결과용 문구를 따로 쓸 때"></div>
     <div class="field"><label for="slug">URL 슬러그<i>*</i></label><input type="text" id="slug" value="<?= $v('slug') ?>" placeholder="영문 소문자-하이픈 (예: geo-complete-guide-2026)" pattern="[a-z0-9-]*"><span class="hint">공개 주소: /insights/<b id="slugPreview"><?= $v('slug', '…') ?></b>/ — 발행 후 바꾸면 기존 주소는 사라집니다.</span></div>
     <div class="field"><label for="category">카테고리<i>*</i></label><input type="text" id="category" list="catList" value="<?= $v('category', $cats[0] ?? '') ?>"><datalist id="catList"><?php foreach ($cats as $c): ?><option value="<?= e($c) ?>"><?php endforeach; ?></datalist><span class="hint">목록에 없는 이름을 쓰면 새 카테고리가 됩니다. 순서는 설정에서.</span></div>
     <div class="field"><label for="published_at">발행일</label><input type="datetime-local" id="published_at" value="<?= e($a ? date('Y-m-d\TH:i', strtotime($a['published_at'])) : date('Y-m-d\TH:i')) ?>"></div>
@@ -61,7 +61,7 @@ ob_start();
   <div class="card__body form-grid">
     <div class="field span-2"><label for="lead_text">한 줄 답변(리드)<i>*</i></label><textarea id="lead_text" rows="3" placeholder="제목의 질문에 두세 문장으로 바로 답합니다. 히어로 우측과 AI 검색용 abstract 에 쓰입니다."><?= $v('lead_text') ?></textarea></div>
     <div class="field span-2"><label for="excerpt">카드 요약<i>*</i></label><textarea id="excerpt" rows="3" placeholder="목록 카드와 관련 아티클에 보이는 2~3문장"><?= $v('excerpt') ?></textarea></div>
-    <div class="field span-2"><label for="description">메타 설명 (검색 결과 노출)</label><textarea id="description" rows="2" placeholder="비우면 카드 요약 앞 160자를 씁니다"><?= $v('description') ?></textarea></div>
+    <div class="field span-2"><label for="description">메타 설명 (검색 결과 노출) <span class="count" data-len="description" data-min="50" data-max="120"></span></label><textarea id="description" rows="2" placeholder="비우면 카드 요약 앞 160자를 씁니다"><?= $v('description') ?></textarea></div>
     <div class="field span-2"><label for="keywords">키워드</label><input type="text" id="keywords" value="<?= $v('keywords') ?>" placeholder="쉼표로 구분"></div>
     <div class="field span-2"><label for="summary">핵심 요약 (한 줄에 하나 · 강조는 &lt;strong&gt;)</label><textarea id="summary" rows="6" placeholder="본문 위 '핵심 요약' 박스에 들어갈 불릿 4~5개"><?= e($summary) ?></textarea></div>
   </div>
@@ -169,6 +169,14 @@ ob_start();
     }).catch(function () { btn.disabled = false; btn.textContent = '저장 · 발행 반영'; });
   });
 })();
+</script>
+<script>
+/* 검색 결과 길이 표시 — 기준은 SEO 관리와 같다(lib/seo.php SEO_LEN) */
+document.querySelectorAll('[data-len]').forEach(function (c) {
+  var ids = c.getAttribute('data-len').split(','), lo = +c.getAttribute('data-min'), hi = +c.getAttribute('data-max');
+  function upd() { var v = ''; ids.some(function (id) { var f = document.getElementById(id); v = f ? f.value.trim() : ''; return v !== ''; }); var n = v.length; c.textContent = n + '자 / 권장 ' + lo + '–' + hi; c.className = 'count ' + (n >= lo && n <= hi ? 'is-ok' : 'is-warn'); }
+  ids.forEach(function (id) { var f = document.getElementById(id); if (f) f.addEventListener('input', upd); }); upd();
+});
 </script>
 <?php
 $content = ob_get_clean();

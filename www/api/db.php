@@ -173,6 +173,7 @@ class Database {
         ] as $ix) {
             try { $this->pdo->exec($ix); } catch (Exception $e) { /* MySQL 구버전은 IF NOT EXISTS 미지원 — 이미 있으면 무시 */ }
         }
+        $this->migrate();
     }
 
     /* ── 설정 key/value ── */
@@ -188,19 +189,97 @@ class Database {
         }
     }
 
-    /* ── 방문 기록 ── */
+    /* ── 마이그레이션 — 관리자 접속 시 1회 실행(settings.schema_version 으로 판별). MySQL 수동 적용본: docs/migrations/ ── */
+    const SCHEMA_VERSION = '2026112502';
+    public function migrate(): void {
+        if ($this->setting('schema_version') === self::SCHEMA_VERSION) return;
+        foreach ([
+            'ref_host VARCHAR(190) DEFAULT \'\'', 'utm_source VARCHAR(100) DEFAULT \'\'', 'utm_medium VARCHAR(100) DEFAULT \'\'',
+            'utm_campaign VARCHAR(150) DEFAULT \'\'', 'device VARCHAR(10) DEFAULT \'\'', 'browser VARCHAR(30) DEFAULT \'\'',
+            'os VARCHAR(30) DEFAULT \'\'', 'lang VARCHAR(10) DEFAULT \'\'', 'is_entry TINYINT NOT NULL DEFAULT 0',
+            'channel VARCHAR(20) DEFAULT \'\'',
+        ] as $col) {
+            try { $this->pdo->exec('ALTER TABLE visitor_stats ADD COLUMN ' . $col); } catch (Exception $e) { /* 이미 있음 */ }
+        }
+        foreach (['CREATE INDEX idx_visit_date_page ON visitor_stats (visit_date, page_url(120))'] as $ix) {
+            $sql = $this->driver === 'sqlite' ? str_replace(['CREATE INDEX', 'page_url(120)'], ['CREATE INDEX IF NOT EXISTS', 'page_url'], $ix) : $ix;
+            try { $this->pdo->exec($sql); } catch (Exception $e) { /* 이미 있음 */ }
+        }
+        /* 기존 행 보정: user_agent 원문 → 기기·브라우저·OS 로 바꾸고 원문은 지운다. 옛 referer 는 같은 사이트 주소라 버린다 */
+        $rows = $this->all("SELECT id, user_agent FROM visitor_stats WHERE device = '' AND user_agent <> ''");
+        if ($rows) {
+            $st = $this->pdo->prepare('UPDATE visitor_stats SET device = :d, browser = :b, os = :o, user_agent = \'\', referer = \'\' WHERE id = :id');
+            $this->pdo->beginTransaction();
+            foreach ($rows as $r) { $u = self::parseUa($r['user_agent']); $st->execute([':d' => $u['device'], ':b' => $u['browser'], ':o' => $u['os'], ':id' => $r['id']]); }
+            $this->pdo->commit();
+        }
+        $this->setSetting('schema_version', self::SCHEMA_VERSION);
+    }
+
+    /* ── 방문 기록 ──
+       개인정보: IP 원문은 저장하지 않는다(날짜·솔트를 섞은 해시, 날마다 바뀜). UA 원문도 저장하지 않고 기기·브라우저·OS 로만 남긴다.
+       유입 경로는 외부 사이트의 호스트명만 남긴다(경로·검색어 제외). */
     public static function ipHash(string $ip): string {
         return hash('sha256', $ip . '|' . date('Y-m-d') . '|' . APP_SALT);
     }
-    public function recordVisit(string $page, string $referer, string $ua, string $ip): void {
-        $this->insert('visitor_stats', [
+
+    /* 유입 채널 — 수집 시점에 분류해 channel 컬럼에 둔다(필터·집계가 SQL 로 끝나게).
+       search 검색 · ai AI 검색 · social 소셜 · ads 광고 · email 이메일 · referral 외부 링크 · direct 직접 입력 · internal 사이트 내 이동 */
+    public static function channel(string $host, string $src, string $med, bool $entry): string {
+        if (!$entry) return 'internal';
+        $med = strtolower($med); $h = strtolower($host . ' ' . $src);
+        if (preg_match('/cpc|ppc|paid|display|banner|^ads?$/', $med)) return 'ads';
+        if (preg_match('/e-?mail|newsletter/', $med)) return 'email';
+        if (preg_match('/chatgpt|openai|perplexity|gemini|claude\.ai|copilot|you\.com|phind/', $h)) return 'ai';
+        if (preg_match('/facebook|instagram|linkedin|lnkd|t\.co\b|twitter|x\.com|youtube|youtu\.be|tiktok|threads|kakao|blog\.naver|band\.us|reddit/', $h) || $med === 'social') return 'social';
+        if (preg_match('/google|naver|bing|daum|yahoo|duckduckgo|baidu|yandex|ecosia|zum\.com|nate\.com/', $h)) return 'search';
+        if ($host === '' && $src === '') return 'direct';
+        return 'referral';
+    }
+
+    public static function parseUa(string $ua): array {
+        $device = preg_match('/iPad|Tablet|PlayBook|Silk|(Android(?!.*Mobile))/i', $ua) ? 'tablet'
+                : (preg_match('/Mobi|iPhone|iPod|Android.*Mobile|Windows Phone/i', $ua) ? 'mobile' : 'desktop');
+        $browser = match (true) {
+            (bool)preg_match('/NAVER\(inapp|Whale/i', $ua) => 'Naver/Whale',
+            (bool)preg_match('/KAKAOTALK/i', $ua)           => 'KakaoTalk',
+            (bool)preg_match('/SamsungBrowser/i', $ua)      => 'Samsung',
+            (bool)preg_match('/Edg\//i', $ua)               => 'Edge',
+            (bool)preg_match('/OPR\/|Opera/i', $ua)         => 'Opera',
+            (bool)preg_match('/Firefox|FxiOS/i', $ua)       => 'Firefox',
+            (bool)preg_match('/Chrome|CriOS/i', $ua)        => 'Chrome',
+            (bool)preg_match('/Safari/i', $ua)              => 'Safari',
+            default => '기타',
+        };
+        $os = match (true) {
+            (bool)preg_match('/iPhone|iPad|iPod/i', $ua) => 'iOS',
+            (bool)preg_match('/Android/i', $ua)          => 'Android',
+            (bool)preg_match('/Windows/i', $ua)          => 'Windows',
+            (bool)preg_match('/Mac OS X|Macintosh/i', $ua) => 'macOS',
+            (bool)preg_match('/Linux|CrOS/i', $ua)       => 'Linux',
+            default => '기타',
+        };
+        return ['device' => $device, 'browser' => $browser, 'os' => $os];
+    }
+
+    /* $extra: ref_host, utm_source, utm_medium, utm_campaign, lang, is_entry */
+    public function recordVisit(string $page, string $referer, string $ua, string $ip, array $extra = []): void {
+        $base = [
             'visit_date' => date('Y-m-d'),
             'ip_hash'    => self::ipHash($ip),
             'page_url'   => mb_substr($page, 0, 500),
-            'referer'    => mb_substr($referer, 0, 500),
-            'user_agent' => mb_substr($ua, 0, 300),
+            'referer'    => '',
+            'user_agent' => '',
             'created_at' => date('Y-m-d H:i:s'),
-        ]);
+        ];
+        $row = $base + self::parseUa($ua) + array_intersect_key($extra, array_flip(['ref_host', 'utm_source', 'utm_medium', 'utm_campaign', 'lang', 'is_entry']));
+        $row['channel'] = self::channel((string)($row['ref_host'] ?? ''), (string)($row['utm_source'] ?? ''), (string)($row['utm_medium'] ?? ''), !empty($row['is_entry']));
+        try {
+            $this->insert('visitor_stats', $row);
+        } catch (Exception $e) {
+            /* 운영 DB 마이그레이션 전이면 새 컬럼이 없다 — 기본 컬럼만 남겨 기록은 잃지 않는다 */
+            $this->insert('visitor_stats', $base);
+        }
     }
 }
 

@@ -9,15 +9,46 @@
      css_mid  site.css 와 motion.css 사이에 넣을 CSS 경로 목록 (예: ['pages/insights.css'])
      css_end  motion.css 뒤에 넣을 CSS 경로 목록 (예: ['pages/services.css'])
      after    공통 스크립트 뒤에 붙일 페이지 전용 <script> — 그대로 출력
+     path     (선택) SEO 덮어쓰기를 찾을 경로. 없으면 요청 주소로 찾는다
+
+   SEO 덮어쓰기: 관리자 > SEO 관리에서 바꾼 title·description·OG·canonical·robots 는 /inc/seo-data.php 에 있고,
+   layout_seo() 가 meta 의 해당 태그만 바꾼다(없으면 추가). 페이지 파일의 원래 meta·JSON-LD 는 그대로다.
 
    CSS·JS 를 고치면 ASSET_VER 만 올린다(브라우저 캐시 무효화). */
 
-const ASSET_VER = '20261103a';
+const ASSET_VER = '20261125b';
 const GA4_ID    = 'G-W9BMDKGVHF';
 const GTM_ID    = 'GTM-MDFZTVQ5';
+const META_PIXEL_ID = '1472124075103447';   // Meta(페이스북) 픽셀 — 2026-11-27 추가
 
 function layout_asset(string $path): string {
     return '/assets/' . ltrim($path, '/') . '?v=' . ASSET_VER;
+}
+
+/* SEO 덮어쓰기 적용 — 실행 중 DB 를 읽지 않고 seo-data.php(배열 파일)만 읽는다 */
+function layout_seo(string $meta, string $path): string {
+    static $data = null;
+    if ($data === null) { $f = __DIR__ . '/seo-data.php'; $data = is_file($f) ? (array)(include $f) : []; }
+    $path = '/' . trim((string)parse_url($path, PHP_URL_PATH), '/'); $path = $path === '/' ? '/' : $path . '/';
+    $o = $data[$path] ?? null;
+    if (!$o) return $meta;
+    $h = fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+    $set = function (string $re, string $tag) use (&$meta) {
+        $n = 0;
+        $meta = preg_replace_callback($re, fn() => $tag, $meta, 1, $n);
+        if (!$n) $meta = rtrim($meta) . "\n  " . $tag;
+    };
+    if (!empty($o['title']))          $set('/<title>.*?<\/title>/is', '<title>' . $h($o['title']) . '</title>');
+    if (!empty($o['description']))    $set('/<meta\s+name=["\']description["\'][^>]*>/i', '<meta name="description" content="' . $h($o['description']) . '">');
+    foreach (['og_title' => ['og:title', 'twitter:title'], 'og_description' => ['og:description', 'twitter:description'], 'og_image' => ['og:image', 'twitter:image']] as $k => [$og, $tw]) {
+        if (empty($o[$k])) continue;
+        $v = $o[$k];   // 관리자가 저장할 때 절대 주소로 바꿔 둔다
+        $set('/<meta\s+property=["\']' . preg_quote($og, '/') . '["\'][^>]*>/i', '<meta property="' . $og . '" content="' . $h($v) . '">');
+        if (preg_match('/<meta\s+name=["\']' . preg_quote($tw, '/') . '["\']/i', $meta)) $set('/<meta\s+name=["\']' . preg_quote($tw, '/') . '["\'][^>]*>/i', '<meta name="' . $tw . '" content="' . $h($v) . '">');
+    }
+    if (!empty($o['canonical']))      $set('/<link\s+rel=["\']canonical["\'][^>]*>/i', '<link rel="canonical" href="' . $h($o['canonical']) . '">');
+    if (!empty($o['robots']))         $set('/<meta\s+name=["\']robots["\'][^>]*>/i', '<meta name="robots" content="' . $h($o['robots']) . '">');
+    return $meta;
 }
 
 function layout_head(array $page): void {
@@ -46,10 +77,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','<?= GTM_ID ?>');</script>
 <!-- End Google Tag Manager -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '<?= META_PIXEL_ID ?>');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=<?= META_PIXEL_ID ?>&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/favicon.ico" sizes="any">
-<?= rtrim($page['meta'] ?? '') . "\n" ?>
+<?= rtrim(layout_seo($page['meta'] ?? '', $page['path'] ?? ($_SERVER['REQUEST_URI'] ?? '/'))) . "\n" ?>
   <meta name="theme-color" content="#191F28">
 <?php foreach ($css as $c): ?>
   <link rel="stylesheet" href="<?= layout_asset(str_starts_with($c, 'css/') ? $c : 'css/' . $c) ?>">

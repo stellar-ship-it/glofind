@@ -89,13 +89,26 @@ function pub_render_index(array $all, array $categories, string $mode = 'html'):
     return pub_output($PAGE, $MAIN, $mode, 1);
 }
 
-function pub_render_sitemap(array $all): string {
+/* $ov: SEO 관리의 페이지별 설정(seo_overrides) — sitemap 제외·noindex·우선순위·변경 빈도·수정일을 반영한다 */
+function pub_render_sitemap(array $all, array $ov = []): string {
     $x = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
-    foreach (PUB_STATIC_PAGES as [$p, $pr, $cf]) $x .= "  <url><loc>" . SITE_URL . $p . "</loc><lastmod>" . PUB_STATIC_LASTMOD . "</lastmod><changefreq>$cf</changefreq><priority>$pr</priority></url>\n";
+    $url = function (string $p, string $lastmod, string $cf, string $pr) use ($ov): string {
+        $o = $ov[$p] ?? [];
+        if (isset($o['sitemap']) && !$o['sitemap']) return '';
+        if (stripos((string)($o['robots'] ?? ''), 'noindex') !== false) return '';
+        if (!empty($o['updated_at']) && substr($o['updated_at'], 0, 10) > $lastmod) $lastmod = substr($o['updated_at'], 0, 10);
+        return "  <url><loc>" . SITE_URL . $p . "</loc><lastmod>$lastmod</lastmod><changefreq>" . ($o['changefreq'] ?? $cf) . "</changefreq><priority>" . ($o['priority'] ?? $pr) . "</priority></url>\n";
+    };
+    foreach (PUB_STATIC_PAGES as [$p, $pr, $cf]) $x .= $url($p, PUB_STATIC_LASTMOD, $cf, $pr);
     $latest = $all ? pub_date_iso(max(array_map(fn($a) => $a['updated_at'] ?: $a['published_at'], $all))) : PUB_STATIC_LASTMOD;
-    $x .= "  <url><loc>" . SITE_URL . "/insights/</loc><lastmod>$latest</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n";
+    $x .= $url('/insights/', $latest, 'weekly', '0.8');
     foreach ($all as $a) $x .= "  <url><loc>" . pub_url($a['slug']) . "</loc><lastmod>" . pub_date_iso($a['updated_at'] ?: $a['published_at']) . "</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n";
     return $x . "</urlset>\n";
+}
+
+function pub_seo_overrides(Database $db): array {
+    $o = json_decode((string)$db->setting('seo_overrides', '{}'), true);
+    return is_array($o) ? $o : [];
 }
 
 function pub_write(string $rel, string $content): string {
@@ -118,7 +131,7 @@ function publish_all(Database $db): array {
     foreach ($db->all('SELECT slug FROM insights WHERE is_published = 0') as $d) pub_unpublish_file($d['slug']);
     $written[] = pub_write('insights/index.php', pub_render_index($all, insight_categories($db), 'php'));
     pub_remove_legacy('insights');
-    $written[] = pub_write('sitemap.xml', pub_render_sitemap($all));
+    $written[] = pub_write('sitemap.xml', pub_render_sitemap($all, pub_seo_overrides($db)));
     return $written;
 }
 
