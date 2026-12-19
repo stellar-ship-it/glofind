@@ -136,8 +136,8 @@ layout_head($page);
         <article class="pain__row reveal" data-spot-item>
           <p class="pain__row-num" aria-hidden="true">06</p>
           <div>
-            <h3>다국어 홈페이지 제작</h3>
-            <p>사전질의서로 기획부터 함께 잡고, 바이어가 처음 여는 화면을 반응형으로 만듭니다.</p>
+            <h3>글로벌 홈페이지 제작</h3>
+            <p>해외 바이어의 문의가 오도록, 기획부터 설계한 글로벌 홈페이지를 만듭니다.</p>
             <a href="/services/website/" class="arrow">자세히 보기
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
             </a>

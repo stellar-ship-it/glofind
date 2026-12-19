@@ -1,13 +1,13 @@
 <?php
 $page = [
     'current' => 'services',
-    'service' => '다국어 홈페이지 제작',
+    'service' => '글로벌 홈페이지 제작',
     'css_end' => ['css/pages/services.css'],
     'meta' => <<<'META'
-  <title>다국어 홈페이지 제작 — 수출기업 영문 · 해외 홈페이지 | Glofind</title>
-  <meta name="description" content="수출기업을 위한 다국어 · 영문 홈페이지 제작. 인터뷰형 사전질의서로 기획부터 맡고, 국가별 디자인 트렌드 분석과 웹 표준 반응형 제작, 맞춤형 관리자 페이지와 운영 매뉴얼까지 외주 없이 자체 제작합니다.">
-  <meta property="og:title" content="다국어 홈페이지 제작 — Glofind">
-  <meta property="og:description" content="수출기업을 위한 다국어 · 영문 홈페이지 제작. 인터뷰형 사전질의서로 기획부터 맡고, 국가별 디자인 트렌드 분석과 웹 표준 반응형 제작, 맞춤형 관리자 페이지와 운영 매뉴얼까지 외주 없이 자체 제작합니다.">
+  <title>글로벌 홈페이지 제작 — 해외 바이어 문의를 만드는 수출기업 영문 · 다국어 홈페이지 | Glofind</title>
+  <meta name="description" content="해외 바이어의 문의가 오도록 설계하는 수출기업 글로벌 홈페이지 제작. 인터뷰형 사전질의서로 기획부터 맡고, 국가별 디자인 트렌드 분석과 웹 표준 반응형 영문 · 다국어 사이트, 맞춤형 관리자 페이지와 운영 매뉴얼까지 외주 없이 자체 제작합니다.">
+  <meta property="og:title" content="글로벌 홈페이지 제작 — Glofind">
+  <meta property="og:description" content="해외 바이어의 문의가 오도록 설계하는 수출기업 글로벌 홈페이지 제작. 인터뷰형 사전질의서로 기획부터 맡고, 국가별 디자인 트렌드 분석과 웹 표준 반응형 영문 · 다국어 사이트, 맞춤형 관리자 페이지와 운영 매뉴얼까지 외주 없이 자체 제작합니다.">
   <meta property="og:url" content="https://glo-find.com/services/website/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://glo-find.com/services/website/">
@@ -19,7 +19,7 @@ $page = [
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://glo-find.com/" },
       { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://glo-find.com/services/" },
-      { "@type": "ListItem", "position": 3, "name": "다국어 홈페이지 제작", "item": "https://glo-find.com/services/website/" }
+      { "@type": "ListItem", "position": 3, "name": "글로벌 홈페이지 제작", "item": "https://glo-find.com/services/website/" }
     ]
   }
   </script>
@@ -38,12 +38,12 @@ layout_head($page);
       <span aria-hidden="true">/</span>
       <a href="/services/">Services</a>
       <span aria-hidden="true">/</span>
-      <span aria-current="page">다국어 홈페이지 제작</span>
+      <span aria-current="page">글로벌 홈페이지 제작</span>
     </nav>
     <div class="page-hero__grid">
-      <h1 class="t-display-2 m-split" id="page-h1">다국어<br>홈페이지 제작<em>.</em></h1>
+      <h1 class="t-display-2 m-split" id="page-h1">글로벌<br>홈페이지 제작<em>.</em></h1>
       <div>
-        <p class="t-lead reveal">해외 바이어가 거래를 검토할 때 가장 먼저 여는 것은 홈페이지입니다.<br>인터뷰형 사전질의서로 기획부터 맡아, 바이어가 신뢰하는 사이트를 자체 제작합니다.</p>
+        <p class="t-lead reveal">보기 좋은 사이트가 아니라, 해외 바이어의 문의가 오는 사이트를 설계합니다.<br>인터뷰형 사전질의서로 기획부터 맡아 글로벌 홈페이지를 자체 제작합니다.</p>
         <div class="page-hero__actions reveal">
           <a href="/#contact" class="btn btn--solid"><span class="btn__label" data-label="제작 상담">제작 상담</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg></a>
         </div>
@@ -51,7 +51,7 @@ layout_head($page);
     </div>
     <div class="svc-stats reveal">
       <div class="svc-stat"><b class="is-text">기획부터</b><span>사전질의서 · 인터뷰로 구성안과 문구를 먼저 제안</span></div>
-      <div class="svc-stat"><b class="is-abbr">CMS</b><span>직접 고치는 맞춤형 관리자 페이지 + 운영 매뉴얼</span></div>
+      <div class="svc-stat"><b class="is-text">문의 설계</b><span>바이어가 확인하고 문의하기까지의 동선을 먼저 설계</span></div>
       <div class="svc-stat"><b class="is-text">자체 제작</b><span>기획 · 디자인 · 개발 · 다국어까지 외주 없이</span></div>
     </div>
   </div>
@@ -62,17 +62,17 @@ layout_head($page);
   <div class="container">
     <div class="split split--half">
       <div class="split__text">
-        <p class="label reveal">이런 경험, 있으셨나요</p>
-        <h2 class="t-h2 m-split" id="pain-heading">만들고 나면<br>연락이 끊기는<br>홈페이지</h2>
-        <p class="split__body reveal">오픈한 뒤 제작사와 연락이 닿지 않아 문구 하나 고치지 못하고, 결국 몇 년 전 정보가 그대로 걸려 있는 수출기업 홈페이지가 많습니다. 글로파인드는 처음부터 직접 운영할 수 있는 구조로 만들고, 만든 팀이 끝까지 책임집니다.</p>
+        <p class="label reveal">문제는 번역이 아니라 설계입니다</p>
+        <h2 class="t-h2 m-split" id="pain-heading">번역만 한<br>홈페이지에는<br>문의가 오지 않습니다</h2>
+        <p class="split__body reveal">바이어는 회사 소개보다 먼저 제품 사양, 인증, 생산 능력, 거래 방식을 찾습니다. 국문 사이트의 순서와 문장을 그대로 번역하면 바이어가 찾는 정보는 뒤로 밀립니다. 글로파인드는 사전질의서와 인터뷰로 회사의 강점을 먼저 정리하고, 타깃 시장의 바이어가 읽고 확인하고 문의하는 순서대로 글로벌 홈페이지를 다시 설계합니다.</p>
       </div>
       <div class="rows reveal">
-        <p class="label">수출기업이 자주 겪는 문제</p>
-        <div class="row"><span class="row__dot">오픈 후 제작사와 연락이 안 돼 수정을 포기했다</span></div>
-        <div class="row"><span class="row__dot">국문 사이트를 번역기로 옮겨 바이어에게 보여주기 민망하다</span></div>
-        <div class="row"><span class="row__dot">자료가 부족해 무엇을 올려야 할지 몰라 제작을 미뤘다</span></div>
-        <div class="row"><span class="row__dot">고칠 때마다 비용과 시간이 들어 방치하게 됐다</span></div>
-        <div class="row"><span class="row__dot">모바일에서 깨지고, 해외 검색에는 나오지 않는다</span></div>
+        <p class="label">수출기업 홈페이지에서 자주 보는 상태</p>
+        <div class="row"><span class="row__dot">국문 사이트를 번역만 해서, 바이어가 찾는 정보가 보이지 않는다</span></div>
+        <div class="row"><span class="row__dot">무엇을 강점으로 내세워야 할지 정리되지 않았다</span></div>
+        <div class="row"><span class="row__dot">문의하려면 메일 주소부터 찾아야 하고, 문의 양식이 바이어에게 맞지 않는다</span></div>
+        <div class="row"><span class="row__dot">타깃 국가의 업계 사이트와 비교하면 디자인이 낡아 보인다</span></div>
+        <div class="row"><span class="row__dot">오픈 뒤 직접 고칠 수 없어 오래된 정보가 그대로 걸려 있다</span></div>
       </div>
     </div>
   </div>
@@ -342,7 +342,7 @@ layout_head($page);
   <div class="container">
     <div class="cta__grid">
       <div>
-        <h2 class="t-h2 m-split" id="cta-heading">바이어가 처음 여는 화면,<br>기획부터 함께 만듭니다</h2>
+        <h2 class="t-h2 m-split" id="cta-heading">문의가 오는 글로벌 홈페이지,<br>기획부터 함께 만듭니다</h2>
         <p class="reveal">지금 가진 자료와 진출하려는 시장을 알려 주시면, 사이트 구성안부터 제안드립니다.</p>
       </div>
       <div class="cta__actions reveal-right">
