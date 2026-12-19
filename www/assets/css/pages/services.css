@@ -215,3 +215,33 @@
   .opt { grid-template-columns: 1fr; }
   .opt__items { grid-template-columns: 1fr; }
 }
+
+/* ── 제작 레퍼런스 — 브라우저 프레임 4열 (다국어 홈페이지 제작) ──
+   PC 프레임(헤어라인 + 상단 바, 원형 점 3개만) 오른쪽 아래에 모바일 프레임을 겹쳐 반응형을 보인다.
+   라운드·그림자 없음 — 겹침의 경계는 흰 면 + 헤어라인으로만 낸다. 캡션은 업종 · 언어 */
+.work { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4) var(--s3); }
+.work__item { margin: 0; min-inline-size: 0; }
+.work__shot { position: relative; padding-inline-end: 14%; padding-block-end: 10%; }
+.work__frame { position: relative; overflow: hidden; border: var(--hair) solid var(--line); background: var(--surface); transition: border-color var(--d-ui) var(--e); }
+.work__bar { display: flex; gap: 5px; align-items: center; block-size: 18px; padding-inline: 8px; border-block-end: var(--hair) solid var(--line); background: var(--bg-2); }
+.work__bar i { inline-size: 6px; block-size: 6px; border-radius: var(--radius-circle); background: var(--line); }
+.work__frame img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; transition: transform var(--d-reveal) var(--e); }
+.work__phone { position: absolute; inset-inline-end: 0; inset-block-end: 0; inline-size: 24%; aspect-ratio: 390 / 700; overflow: hidden; background: var(--surface); border: var(--hair) solid var(--ink-30); outline: 3px solid var(--surface); transition: transform var(--d-reveal) var(--e); }
+.work__phone img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
+.work__cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px var(--s2); margin-block-start: var(--s2); }
+.work__cap b { font-size: var(--fs-sm); font-weight: var(--w-mid); color: var(--ink); word-break: keep-all; }
+.work__cap span { font-size: var(--fs-label); color: var(--ink-50); }
+.work__note { margin-block-start: var(--s4); font-size: var(--fs-label); color: var(--ink-50); }
+@media (hover: hover) and (pointer: fine) {
+  .work__item:hover .work__frame { border-color: var(--ink-30); }
+  .work__item:hover .work__frame img { transform: scale(1.03); }
+  .work__item:hover .work__phone { transform: translateY(-6px); }
+}
+@media (max-width: 1023px) { .work { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px)  {
+  /* 모바일: 12개 세로 나열은 4화면을 넘는다 → 가로 스와이프 1줄 */
+  .work { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .work::-webkit-scrollbar { display: none; }
+  .work__item { flex: 0 0 82%; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .work__frame img, .work__phone { transition: none; } }

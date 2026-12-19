@@ -3,10 +3,10 @@ $page = [
     'current' => 'services',
     'css_end' => ['css/pages/services.css'],
     'meta' => <<<'META'
-  <title>Services — 5가지 전문 서비스 | Glofind 글로벌 B2B 마케팅</title>
-  <meta name="description" content="해외 진출 전략부터 SEO·GEO·AEO까지 — Glofind의 5가지 전문 서비스로 해외 시장 진입과 성장을 완결합니다.">
+  <title>Services — 6가지 전문 서비스 | Glofind 글로벌 B2B 마케팅</title>
+  <meta name="description" content="해외 진출 전략부터 SEO·GEO·AEO까지 — Glofind의 6가지 전문 서비스로 해외 시장 진입과 성장을 완결합니다.">
   <meta property="og:title" content="Services — Glofind">
-  <meta property="og:description" content="해외 진출 전략부터 SEO·GEO·AEO까지 — Glofind의 5가지 전문 서비스로 해외 시장 진입과 성장을 완결합니다.">
+  <meta property="og:description" content="해외 진출 전략부터 SEO·GEO·AEO까지 — Glofind의 6가지 전문 서비스로 해외 시장 진입과 성장을 완결합니다.">
   <meta property="og:url" content="https://glo-find.com/services/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://glo-find.com/services/">
@@ -39,7 +39,7 @@ layout_head($page);
     <div class="page-hero__grid">
       <h1 class="t-display-2 m-split" id="page-h1">
         필요한 것만, 처음부터<em>.</em><br>
-        5가지 전문 서비스
+        6가지 전문 서비스
       </h1>
       <div>
         <p class="t-lead reveal">시장 선정부터 리드 확보까지 — 해외 시장 진입 전체 흐름을 단일 파트너가 책임집니다. 필요한 서비스만 골라도 되고, 통합 운영으로 시작해도 됩니다.</p>
@@ -57,7 +57,7 @@ layout_head($page);
   <div class="container">
     <div class="svc__head">
       <p class="label reveal">Our Services</p>
-      <h2 class="t-h2 m-split" id="services-heading">해외 진출 전략부터 리드 확보까지<br>5가지 전문 영역</h2>
+      <h2 class="t-h2 m-split" id="services-heading">해외 진출 전략부터 리드 확보까지<br>6가지 전문 영역</h2>
     </div>
 
     <div class="hl">
@@ -128,6 +128,20 @@ layout_head($page);
           <li>ROAS · CPC · CPL 분석 리포트</li>
         </ul>
         <a href="/services/ads/" class="arrow">상세 보기
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
+        </a>
+      </article>
+
+      <article class="reveal">
+        <p class="hl__num" aria-hidden="true">06</p>
+        <h3>다국어 홈페이지 제작</h3>
+        <p>인터뷰형 사전질의서로 기획부터 함께 시작합니다. 국가별 디자인 트렌드를 분석해 웹표준에 맞춘 반응형 홈페이지를 자체 제작합니다.</p>
+        <ul class="bullets">
+          <li>사전질의서 · 기획안 · 원고 구성</li>
+          <li>PC · 태블릿 · 모바일 반응형</li>
+          <li>맞춤 관리자(CMS) &amp; 운영 매뉴얼 제공</li>
+        </ul>
+        <a href="/services/website/" class="arrow">상세 보기
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="8" x2="13" y2="8"/><polyline points="9 4 13 8 9 12"/></svg>
         </a>
       </article>

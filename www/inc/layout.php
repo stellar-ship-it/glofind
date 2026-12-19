@@ -21,7 +21,7 @@
 
    CSS·JS 를 고치면 ASSET_VER 만 올린다(브라우저 캐시 무효화). */
 
-const ASSET_VER = '20261125b';
+const ASSET_VER = '20261219a';
 const GA4_ID    = 'G-W9BMDKGVHF';
 const GTM_ID    = 'GTM-MDFZTVQ5';
 const META_PIXEL_ID = '1472124075103447';   // Meta(페이스북) 픽셀 — 2026-11-27 추가
@@ -193,6 +193,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <a href="/services/media/">브랜드 미디어 운영</a>
               <a href="/services/influencer/">인플루언서 캠페인</a>
               <a href="/services/ads/">퍼포먼스 광고</a>
+              <a href="/services/website/">다국어 홈페이지 제작</a>
             </div>
           </li>
           <li><a href="/cases/"<?= $home ? ' data-section="cases"' : $aria('cases') ?>>Cases</a></li>
@@ -252,6 +253,7 @@ function layout_foot(array $page): void {
           <li><a href="/services/media/">브랜드 미디어 운영</a></li>
           <li><a href="/services/ads/">퍼포먼스 광고</a></li>
           <li><a href="/services/influencer/">인플루언서 캠페인</a></li>
+          <li><a href="/services/website/">다국어 홈페이지 제작</a></li>
         </ul>
       </div>
 

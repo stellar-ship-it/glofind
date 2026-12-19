@@ -6,7 +6,7 @@ require_once SITE_ROOT . '/inc/layout.php';
 const PUB_STATIC_PAGES = [
     ['/', '1.0', 'weekly'], ['/about/', '0.8', 'monthly'], ['/cases/', '0.8', 'monthly'], ['/services/', '0.9', 'monthly'],
     ['/services/gtm/', '0.8', 'monthly'], ['/services/seo-geo-aeo/', '0.8', 'monthly'], ['/services/media/', '0.8', 'monthly'],
-    ['/services/ads/', '0.8', 'monthly'], ['/services/influencer/', '0.8', 'monthly'],
+    ['/services/ads/', '0.8', 'monthly'], ['/services/influencer/', '0.8', 'monthly'], ['/services/website/', '0.8', 'monthly'],
 ];
 const PUB_STATIC_LASTMOD = '2026-09-14';
 
