@@ -1,6 +1,7 @@
 <?php
 $page = [
     'current' => 'services',
+    'service' => '검색 · AI 최적화 (SEO · GEO · AEO)',
     'css_end' => ['css/pages/services.css'],
     'meta' => <<<'META'
   <title>검색 · AI 최적화 — SEO + GEO + AEO 통합 | Glofind</title>

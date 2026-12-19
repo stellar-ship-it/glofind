@@ -1,6 +1,7 @@
 <?php
 $page = [
     'current' => 'services',
+    'service' => '인플루언서 캠페인',
     'css_end' => ['css/pages/services.css'],
     'meta' => <<<'META'
   <title>인플루언서 캠페인 — 글로벌 KOL 네트워크 | Glofind</title>

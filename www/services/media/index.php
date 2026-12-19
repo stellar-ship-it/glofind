@@ -1,6 +1,7 @@
 <?php
 $page = [
     'current' => 'services',
+    'service' => '브랜드 미디어 운영',
     'css_end' => ['css/pages/services.css'],
     'meta' => <<<'META'
   <title>브랜드 미디어 운영 — One Source, Any Market | Glofind</title>

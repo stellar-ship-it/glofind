@@ -102,4 +102,6 @@
 - `inc/layout.php` — **모든 공개 페이지의 공통부**: `<head>` 공통(GA4·GTM·뷰포트·CSS) · 상단 메뉴 · 푸터 · 스크립트 · `ASSET_VER`(CSS·JS 캐시 버전 한 곳). 메뉴·푸터·태그는 여기만 고친다
 - 공개 페이지 = 폴더별 `index.php`. 파일에는 `$page`(고유 메타·현재 메뉴·추가 CSS)와 본문만 있다. 새 페이지도 같은 형식으로 만든다
 - `admin/lib/publisher.php` + `admin/templates/` — 인사이트 발행. 글마다 `insights/*/index.php` 를 쓰고 공통부는 `inc/layout.php` 를 실행 시점에 불러온다. 아티클 본문 마크업을 바꿀 때만 템플릿을 고치고 '전체 재발행' 한다(메뉴·푸터 변경은 재발행 불필요)
+- 구조화 데이터 — 회사(Organization)·사이트(WebSite)는 `inc/layout.php` 의 `layout_org()`·`layout_schema()` 한 곳에서 낸다. 서비스 상세는 `$page['service']` 로 Service, 본문 `.faq__q/.faq__a` 는 FAQPage 가 자동 생성된다. 페이지 meta 에 회사 노드를 다시 쓰지 않는다
+- `llms.txt` — AI용 사이트 요약. **인사이트를 새로 발행·삭제하면 목록을 손으로 고친다**
 - `api/` — 공개 엔드포인트(상담 폼 접수 · 방문 비컨) · DB 래퍼. 자격증명은 `api/config.local.php`(Git 제외)에만

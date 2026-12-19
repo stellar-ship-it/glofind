@@ -30,29 +30,6 @@ $page = array (
     "@context": "https://schema.org",
     "@graph": [
         {
-            "@type": "Organization",
-            "@id": "https://glo-find.com/#organization",
-            "name": "글로파인드",
-            "alternateName": "Glofind",
-            "url": "https://glo-find.com/",
-            "logo": "https://glo-find.com/assets/images/logo-light.webp",
-            "email": "hetos@glo-find.com",
-            "description": "B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.",
-            "sameAs": [
-                "https://www.linkedin.com/company/glofind"
-            ]
-        },
-        {
-            "@type": "WebSite",
-            "@id": "https://glo-find.com/#website",
-            "url": "https://glo-find.com/",
-            "name": "Glofind",
-            "publisher": {
-                "@id": "https://glo-find.com/#organization"
-            },
-            "inLanguage": "ko-KR"
-        },
-        {
             "@type": "BreadcrumbList",
             "@id": "https://glo-find.com/insights/localization-vs-translation/#breadcrumb",
             "itemListElement": [
@@ -89,8 +66,11 @@ $page = array (
             "dateModified": "2026-06-30",
             "author": {
                 "@type": "Organization",
-                "@id": "https://glo-find.com/#organization",
-                "name": "글로파인드 전략팀"
+                "name": "글로파인드 전략팀",
+                "url": "https://glo-find.com/about/",
+                "parentOrganization": {
+                    "@id": "https://glo-find.com/#organization"
+                }
             },
             "publisher": {
                 "@id": "https://glo-find.com/#organization"

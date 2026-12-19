@@ -1,6 +1,7 @@
 <?php
 $page = [
     'current' => 'services',
+    'service' => '해외 진출 전략 수립',
     'css_end' => ['css/pages/services.css'],
     'meta' => <<<'META'
   <title>해외 진출 전략 수립 | 글로파인드</title>

@@ -99,7 +99,13 @@ function pub_render_sitemap(array $all, array $ov = []): string {
         if (!empty($o['updated_at']) && substr($o['updated_at'], 0, 10) > $lastmod) $lastmod = substr($o['updated_at'], 0, 10);
         return "  <url><loc>" . SITE_URL . $p . "</loc><lastmod>$lastmod</lastmod><changefreq>" . ($o['changefreq'] ?? $cf) . "</changefreq><priority>" . ($o['priority'] ?? $pr) . "</priority></url>\n";
     };
-    foreach (PUB_STATIC_PAGES as [$p, $pr, $cf]) $x .= $url($p, PUB_STATIC_LASTMOD, $cf, $pr);
+    /* 일반 페이지 수정일 = 그 페이지 index.php 의 파일 수정 시각(PUB_STATIC_LASTMOD 보다 이르면 그 값) */
+    $fileMod = function (string $p): string {
+        $t = @filemtime(SITE_ROOT . rtrim($p, '/') . '/index.php');
+        $d = $t ? date('Y-m-d', $t) : PUB_STATIC_LASTMOD;
+        return $d > PUB_STATIC_LASTMOD ? $d : PUB_STATIC_LASTMOD;
+    };
+    foreach (PUB_STATIC_PAGES as [$p, $pr, $cf]) $x .= $url($p, $fileMod($p), $cf, $pr);
     $latest = $all ? pub_date_iso(max(array_map(fn($a) => $a['updated_at'] ?: $a['published_at'], $all))) : PUB_STATIC_LASTMOD;
     $x .= $url('/insights/', $latest, 'weekly', '0.8');
     foreach ($all as $a) $x .= "  <url><loc>" . pub_url($a['slug']) . "</loc><lastmod>" . pub_date_iso($a['updated_at'] ?: $a['published_at']) . "</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n";

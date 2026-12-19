@@ -1,0 +1,40 @@
+# 글로파인드 (Glofind)
+
+> 수출기업의 B2B 해외 마케팅 파트너. 해외 진출 전략 수립, SEO·GEO·AEO(검색·AI 최적화), 브랜드 미디어 운영, 디지털 광고 운영, 인플루언서 캠페인까지 전략부터 실행까지 수행합니다.
+
+- 회사: 글로파인드 (Glofind) · 대표 강정규 · 사업자등록번호 537-23-01567
+- 주소: 인천광역시 서해구 중봉대로586번길 22, 3906호
+- 문의: hetos@glo-find.com · https://glo-find.com/#contact
+- 언어: 한국어 (ko-KR)
+
+## 회사
+
+- [회사 소개](https://glo-find.com/about/): B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너. Find. Enter. Grow.
+- [성공사례](https://glo-find.com/cases/): 의료기기·로봇·가전·환경설비·화장품·벤처투자 분야 해외 B2B 마케팅 6건의 운영 사례.
+
+## 서비스
+
+- [서비스 전체](https://glo-find.com/services/): 해외 진출 전략부터 SEO·GEO·AEO까지 5가지 전문 서비스.
+- [해외 진출 전략 수립](https://glo-find.com/services/gtm/): 현황 진단, 시장 선정, 경쟁 분석, 메시지와 채널 로드맵을 근거 데이터와 함께 정리.
+- [검색 · AI 최적화 (SEO · GEO · AEO)](https://glo-find.com/services/seo-geo-aeo/): Google 검색 최적화와 ChatGPT·Perplexity 등 AI 검색 인용을 함께 설계.
+- [브랜드 미디어 운영](https://glo-find.com/services/media/): 촬영 사진과 AI 제작을 결합한 북미·동남아·유럽 시장별 비주얼, 월정기 운영.
+- [디지털 광고 운영](https://glo-find.com/services/ads/): Google Search·Display, Meta, LinkedIn 광고 통합 운영.
+- [인플루언서 캠페인](https://glo-find.com/services/influencer/): 북미·동남아·유럽 인플루언서 네트워크 기반 B2B 브랜드 인지도 구축.
+
+## 인사이트
+
+- [인사이트 목록](https://glo-find.com/insights/): 해외 진출·글로벌 B2B 마케팅 실무 아티클.
+- [2026 GEO 완전 가이드](https://glo-find.com/insights/geo-complete-guide-2026/): SEO와의 차이, AI가 인용 대상을 고르는 방식, 7가지 전략과 측정법.
+- [AEO 실전 가이드](https://glo-find.com/insights/aeo-llms-txt-schema/): 답변 영역·AI 요약에 실리기 위한 구조화 데이터와 답변형 콘텐츠.
+- [해외 시장 선정 5단계 프레임워크](https://glo-find.com/insights/market-selection-framework/): 시장 매력도·진입 난이도 2축 스코어링과 소액 검증.
+- [B2B ICP 정의법](https://glo-find.com/insights/b2b-buyer-icp/): 기존 거래처 데이터에서 ICP를 역산하는 절차와 해외 바이어 페르소나.
+- [B2B 광고 예산 배분](https://glo-find.com/insights/ad-channel-cpl-budget/): Meta·Google·LinkedIn 채널 비교와 단계별 예산 배분 기준.
+- [클릭은 나오는데 문의가 없는 이유](https://glo-find.com/insights/b2b-ads-lead-quality/): 타겟·랜딩·전환 문턱 진단표와 유효 리드 정의.
+- [B2B 글로벌 SNS 채널 선택 가이드](https://glo-find.com/insights/global-sns-channel-guide/): LinkedIn·Instagram·YouTube 비교와 초기 6개월 운영 순서.
+- [콘텐츠 현지화와 번역의 차이](https://glo-find.com/insights/localization-vs-translation/): 현지화 6가지 체크리스트와 국·영문 계정 분리 기준.
+- [B2B 인플루언서 선택 5가지 기준](https://glo-find.com/insights/linkedin-kol-selection/): 버티컬 유튜버·산업 전문가 선별 기준과 측정법.
+- [동남아 인플루언서 마케팅 실행 가이드](https://glo-find.com/insights/sea-influencer-campaign/): 섭외 전 검증, 캠페인 설계, 계약 항목, UTM 측정.
+
+## 선택
+
+- [사이트맵](https://glo-find.com/sitemap.xml)

@@ -10,6 +10,11 @@
      css_end  motion.css 뒤에 넣을 CSS 경로 목록 (예: ['pages/services.css'])
      after    공통 스크립트 뒤에 붙일 페이지 전용 <script> — 그대로 출력
      path     (선택) SEO 덮어쓰기를 찾을 경로. 없으면 요청 주소로 찾는다
+     service  (선택) 서비스 상세 페이지의 서비스명 — 있으면 Service 구조화 데이터를 만든다
+
+   구조화 데이터(JSON-LD) 공통부: 회사(Organization)·사이트(WebSite)는 layout_schema() 가 모든 페이지에 한 번 낸다.
+   페이지 meta 에는 그 페이지만의 노드(Breadcrumb·Article 등)만 두고 '@id' 로 회사를 가리킨다.
+   본문에 .faq__q / .faq__a 문항이 있으면 layout_foot() 가 FAQPage 를 자동으로 만든다(meta 에 FAQPage 가 이미 있으면 생략).
 
    SEO 덮어쓰기: 관리자 > SEO 관리에서 바꾼 title·description·OG·canonical·robots 는 /inc/seo-data.php 에 있고,
    layout_seo() 가 meta 의 해당 태그만 바꾼다(없으면 추가). 페이지 파일의 원래 meta·JSON-LD 는 그대로다.
@@ -49,6 +54,57 @@ function layout_seo(string $meta, string $path): string {
     if (!empty($o['canonical']))      $set('/<link\s+rel=["\']canonical["\'][^>]*>/i', '<link rel="canonical" href="' . $h($o['canonical']) . '">');
     if (!empty($o['robots']))         $set('/<meta\s+name=["\']robots["\'][^>]*>/i', '<meta name="robots" content="' . $h($o['robots']) . '">');
     return $meta;
+}
+
+/* 회사 정보 — 푸터의 사업자 정보와 같은 값. 바뀌면 여기와 푸터를 함께 고친다 */
+const SITE_ORIGIN = 'https://glo-find.com';
+function layout_org(): array {
+    return [
+        '@type' => 'Organization', '@id' => SITE_ORIGIN . '/#organization',
+        'name' => '글로파인드', 'alternateName' => 'Glofind', 'url' => SITE_ORIGIN . '/',
+        'logo' => SITE_ORIGIN . '/assets/images/logo-light.webp',
+        'description' => 'B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.',
+        'email' => 'hetos@glo-find.com',
+        'taxID' => '537-23-01567',
+        'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'KR', 'addressRegion' => '인천광역시', 'addressLocality' => '서해구', 'streetAddress' => '중봉대로586번길 22, 3906호'],
+        'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'sales', 'email' => 'hetos@glo-find.com', 'url' => SITE_ORIGIN . '/#contact', 'availableLanguage' => ['ko', 'en']],
+        'sameAs' => ['https://www.linkedin.com/company/glofind'],
+        'knowsAbout' => ['해외 진출 전략', '글로벌 B2B 마케팅', 'GEO (Generative Engine Optimization)', 'AEO (Answer Engine Optimization)', 'SEO', '인플루언서 마케팅', '디지털 광고 운영'],
+    ];
+}
+
+function layout_jsonld(array $graph): string {
+    $j = json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+    return $j ? '  <script type="application/ld+json">' . $j . "</script>\n" : '';
+}
+
+/* 모든 페이지 공통 노드 + 서비스 상세의 Service 노드 */
+function layout_schema(array $page, string $meta): string {
+    $graph = [layout_org(), ['@type' => 'WebSite', '@id' => SITE_ORIGIN . '/#website', 'url' => SITE_ORIGIN . '/', 'name' => 'Glofind', 'alternateName' => '글로파인드', 'inLanguage' => 'ko-KR', 'publisher' => ['@id' => SITE_ORIGIN . '/#organization']]];
+    if (!empty($page['service'])) {
+        $pick = fn(string $re) => preg_match($re, $meta, $m) ? html_entity_decode($m[1], ENT_QUOTES, 'UTF-8') : '';
+        $url  = $pick('/<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)/i');
+        if (!str_starts_with($url, SITE_ORIGIN . '/')) $url = '';   // 덮어쓴 canonical 이 외부 주소면 구조화 데이터에 쓰지 않는다
+        $graph[] = array_filter([
+            '@type' => 'Service', '@id' => $url ? $url . '#service' : null,
+            'name' => $page['service'], 'serviceType' => $page['service'], 'url' => $url ?: null,
+            'description' => $pick('/<meta\s+name=["\']description["\']\s+content=["\']([^"\']+)/i') ?: null,
+            'provider' => ['@id' => SITE_ORIGIN . '/#organization'], 'inLanguage' => 'ko-KR',
+        ]);
+    }
+    return layout_jsonld($graph);
+}
+
+/* 본문의 FAQ 문항(.faq__q 버튼 · .faq__a 답) → FAQPage */
+function layout_faq_schema(string $body, string $url): string {
+    if (!preg_match_all('/<button[^>]*class="faq__q"[^>]*>(.*?)<\/button>\s*<div[^>]*class="faq__a"[^>]*>(.*?)<\/div>\s*<\/div>/is', $body, $m, PREG_SET_ORDER)) return '';
+    $txt = fn(string $h) => trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($h), ENT_QUOTES, 'UTF-8')));
+    $qa = [];
+    foreach ($m as [, $q, $a]) {
+        $q = $txt($q); $a = $txt($a);
+        if ($q !== '' && $a !== '') $qa[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+    }
+    return $qa ? layout_jsonld([array_filter(['@type' => 'FAQPage', '@id' => $url ? $url . '#faq' : null, 'mainEntity' => $qa])]) : '';
 }
 
 function layout_head(array $page): void {
@@ -97,7 +153,9 @@ src="https://www.facebook.com/tr?id=<?= META_PIXEL_ID ?>&ev=PageView&noscript=1"
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="/favicon.ico" sizes="any">
-<?= rtrim(layout_seo($page['meta'] ?? '', $page['path'] ?? ($_SERVER['REQUEST_URI'] ?? '/'))) . "\n" ?>
+<?php $meta = layout_seo($page['meta'] ?? '', $page['path'] ?? ($_SERVER['REQUEST_URI'] ?? '/')); ?>
+<?= rtrim($meta) . "\n" ?>
+<?= layout_schema($page, $meta) ?>
   <meta name="theme-color" content="#191F28">
 <?php foreach ($css as $c): ?>
   <link rel="stylesheet" href="<?= layout_asset(str_starts_with($c, 'css/') ? $c : 'css/' . $c) ?>">
@@ -155,9 +213,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </nav>
 <?php
+    ob_start();   // 본문을 받아 layout_foot() 에서 FAQ 구조화 데이터를 만든다
 }
 
 function layout_foot(array $page): void {
+    $body = (string)ob_get_clean();
+    echo $body;
+    $meta = $page['meta'] ?? '';
+    if (stripos($meta, 'FAQPage') === false) {
+        $url = preg_match('/<link\s+rel=["\']canonical["\']\s+href=["\']([^"\']+)/i', $meta, $m) ? $m[1] : '';
+        if (!str_starts_with($url, SITE_ORIGIN . '/')) $url = '';
+        echo layout_faq_schema($body, $url);
+    }
     $cur  = $page['current'] ?? '';
     $home = $cur === 'home';
     $contact = $page['contact'] ?? '/#contact';

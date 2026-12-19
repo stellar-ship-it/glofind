@@ -14,22 +14,6 @@ $page = [
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://glo-find.com/">
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Glofind",
-    "url": "https://glo-find.com/",
-    "logo": "https://glo-find.com/assets/images/logo-light.webp",
-    "description": "B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너",
-    "email": "hetos@glo-find.com",
-    "knowsAbout": [
-      "해외 진출 전략", "글로벌 B2B 마케팅",
-      "GEO (Generative Engine Optimization)", "SEO",
-      "인플루언서 마케팅", "디지털 광고 운영"
-    ]
-  }
-  </script>
 
   <link rel="preload" as="image" href="/assets/images/v2/hero-3d-poster.webp" fetchpriority="high">
 META,

@@ -2,14 +2,13 @@
 $e = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 $url = pub_url($a['slug']); $img = pub_abs($a['hero_image']); $pub = pub_date_iso($a['published_at']); $mod = pub_date_iso($a['updated_at'] ?: $a['published_at']);
 $graph = [
-  ['@type' => 'Organization', '@id' => SITE_URL . '/#organization', 'name' => '글로파인드', 'alternateName' => 'Glofind', 'url' => SITE_URL . '/', 'logo' => SITE_URL . '/assets/images/logo-light.webp', 'email' => 'hetos@glo-find.com', 'description' => 'B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.', 'sameAs' => ['https://www.linkedin.com/company/glofind']],
-  ['@type' => 'WebSite', '@id' => SITE_URL . '/#website', 'url' => SITE_URL . '/', 'name' => 'Glofind', 'publisher' => ['@id' => SITE_URL . '/#organization'], 'inLanguage' => 'ko-KR'],
+  /* 회사(Organization)·사이트(WebSite) 노드는 inc/layout.php 의 layout_schema() 가 공통으로 낸다 */
   ['@type' => 'BreadcrumbList', '@id' => $url . '#breadcrumb', 'itemListElement' => [
     ['@type' => 'ListItem', 'position' => 1, 'name' => '홈', 'item' => SITE_URL . '/'],
     ['@type' => 'ListItem', 'position' => 2, 'name' => 'Insights', 'item' => SITE_URL . '/insights/'],
     ['@type' => 'ListItem', 'position' => 3, 'name' => $a['title'], 'item' => $url]]],
   ['@type' => 'Article', '@id' => $url . '#article', 'headline' => $a['title'], 'description' => $a['description'], 'image' => [$img], 'inLanguage' => 'ko-KR',
-   'datePublished' => $pub, 'dateModified' => $mod, 'author' => ['@type' => 'Organization', '@id' => SITE_URL . '/#organization', 'name' => $a['author']],
+   'datePublished' => $pub, 'dateModified' => $mod, 'author' => ['@type' => 'Organization', 'name' => $a['author'], 'url' => SITE_URL . '/about/', 'parentOrganization' => ['@id' => SITE_URL . '/#organization']],
    'publisher' => ['@id' => SITE_URL . '/#organization'], 'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $url], 'articleSection' => $a['category'],
    'keywords' => $a['keywords'], 'isPartOf' => ['@id' => SITE_URL . '/#website'], 'abstract' => $a['lead_text']],
 ];

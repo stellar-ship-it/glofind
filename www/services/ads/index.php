@@ -1,6 +1,7 @@
 <?php
 $page = [
     'current' => 'services',
+    'service' => '디지털 광고 운영',
     'css_end' => ['css/pages/services.css'],
     'meta' => <<<'META'
   <title>디지털 광고 운영 — Google · Meta · LinkedIn 퍼포먼스 마케팅 | Glofind</title>
