@@ -21,6 +21,7 @@ function require_admin_auth(): void {
         header('Location: login.php?timeout=1'); exit;
     }
     $_SESSION['admin_last_activity'] = time();
+    try { get_db()->migrate(); } catch (Throwable $e) { error_log('[admin] migrate: ' . $e->getMessage()); }
 }
 
 function is_api_request(): bool {
@@ -59,7 +60,7 @@ function insight_categories(Database $db): array {
 
 function service_labels(): array {
     return ['gtm' => '해외 진출 전략 수립', 'seo' => 'SEO · GEO · AEO', 'media' => '브랜드 미디어 운영',
-            'ads' => '퍼포먼스 광고', 'influencer' => '인플루언서 캠페인', 'bundle' => '복합 서비스'];
+            'ads' => '퍼포먼스 광고', 'influencer' => '인플루언서 캠페인', 'website' => '글로벌 홈페이지 제작', 'bundle' => '복합 서비스'];
 }
 function status_labels(): array {
     return ['pending' => '미처리', 'in_progress' => '처리중', 'completed' => '완료'];

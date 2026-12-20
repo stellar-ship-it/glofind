@@ -8,7 +8,6 @@ $graph = [
   ['@type' => 'BreadcrumbList', '@id' => SITE_URL . '/insights/#breadcrumb', 'itemListElement' => [['@type' => 'ListItem', 'position' => 1, 'name' => '홈', 'item' => SITE_URL . '/'], ['@type' => 'ListItem', 'position' => 2, 'name' => 'Insights', 'item' => SITE_URL . '/insights/']]],
   ['@type' => 'ItemList', '@id' => SITE_URL . '/insights/#list', 'name' => '글로파인드 인사이트 아티클', 'numberOfItems' => count($items), 'itemListElement' => $items],
 ];
-$arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
 $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/images/og-home.jpg';
 ?>
 <?php ob_start(); ?>
@@ -33,60 +32,20 @@ $ogImg = $featured ? pub_abs($featured['hero_image']) : SITE_URL . '/assets/imag
 <?php $META = ob_get_clean(); ob_start(); ?>
 <main id="main">
 
-<section class="page-hero" aria-labelledby="page-h1">
-  <div class="container">
-    <nav class="page-hero__crumb" aria-label="breadcrumb">
-      <i aria-hidden="true"></i>
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">Insights</span>
-    </nav>
-    <div class="page-hero__grid">
-      <h1 class="t-display-2 m-split" id="page-h1">글로벌 B2B<br>마케팅 인사이트<em>.</em></h1>
-      <div>
-        <p class="t-lead reveal">해외 시장 진입·해외 진출 전략·SEO·GEO·AEO·인플루언서 마케팅. 실전에서 검증한 인사이트를 공유합니다.</p>
-      </div>
-    </div>
-    <div class="ins-filter reveal" role="tablist" aria-label="카테고리 필터">
-      <button type="button" role="tab" aria-selected="true" data-cat="all">전체<b><?= count($all) ?></b></button>
-<?php foreach ($cats as $c): if (empty($counts[$c])) continue; ?>      <button type="button" role="tab" aria-selected="false" data-cat="<?= $e($c) ?>"><?= $e($c) ?><b><?= $counts[$c] ?></b></button>
-<?php endforeach; ?>    </div>
-  </div>
-</section>
-
+  <section class="cs top" aria-labelledby="t">
+    <h1 id="t" class="one">글로벌 B2B <br>마케팅 인사이트</h1>
+    <div class="top__side"><p><?= pub_dots('해외 시장 진입·해외 진출 전략·SEO·GEO·AEO·인플루언서 마케팅. 실전에서 검증한 인사이트를 공유합니다.') ?></p></div>
+  </section>
 <?php if ($featured): ?>
-<section class="ins-featured" aria-labelledby="featured-h">
-  <div class="container">
-    <p class="label reveal">Featured</p>
-    <h2 class="sr-only" id="featured-h">추천 아티클</h2>
-    <article class="ins-feature reveal" data-cat="<?= $e($featured['category']) ?>">
-      <a href="/insights/<?= $e($featured['slug']) ?>/" class="ins-feature__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="<?= $e($featured['hero_image']) ?>" alt="" loading="eager" width="1600" height="900" decoding="async"></a>
-      <div class="ins-feature__body">
-        <p class="ins-meta"><span class="tag tag--cyan"><?= $e($featured['category']) ?></span><span class="tag"><?= $e($featured['author']) ?></span><span class="tag"><time datetime="<?= pub_date_iso($featured['published_at']) ?>"><?= pub_date_kr($featured['published_at']) ?></time></span><span class="tag"><?= (int)$featured['read_minutes'] ?>분 읽기</span></p>
-        <h2><a href="/insights/<?= $e($featured['slug']) ?>/"><?= $e($featured['title']) ?></a></h2>
-        <p><?= $e($featured['excerpt']) ?></p>
-        <a href="/insights/<?= $e($featured['slug']) ?>/" class="arrow">아티클 읽기 <?= $arrow ?></a>
-      </div>
-    </article>
-  </div>
-</section>
+  <section class="cs sub insz" aria-label="추천 아티클"><a class="insz__f" href="/insights/<?= $e($featured['slug']) ?>/"><img src="<?= $e($featured['hero_image']) ?>" alt="" width="1600" height="900" decoding="async"><div><p class="tags"><?= $e($featured['category']) ?></p><h2><?= pub_dots($e($featured['title'])) ?></h2><p><?= pub_dots($e($featured['excerpt'])) ?></p><p class="tags"><?= $e($featured['author']) ?> · <time datetime="<?= pub_date_iso($featured['published_at']) ?>"><?= pub_date_kr($featured['published_at']) ?></time> · <?= (int)$featured['read_minutes'] ?>분 읽기</p></div></a></section>
 <?php endif; ?>
-
-<section class="ins-list" aria-labelledby="articles-h">
-  <div class="container">
-    <div class="ins-list__head">
-      <div>
-        <p class="label reveal">Latest</p>
-        <h2 class="t-h2 m-split" id="articles-h">최신 아티클</h2>
-      </div>
-      <p class="ins-list__count reveal" aria-live="polite"><b id="ins-count"><?= count($all) ?></b> / <?= count($all) ?></p>
-    </div>
-    <div class="ins-grid ins-grid--lines" id="ins-grid">
-<?php foreach ($list as $a) echo pub_card($a, false, 'h3'); ?>    </div>
-  </div>
-</section>
-
+  <section class="cs sub insl" aria-labelledby="articles-h">
+    <div class="sub__head"><h2 id="articles-h">최신 아티클</h2></div>
+    <div class="insl__c" role="group" aria-label="분야별 보기"><button type="button" aria-pressed="true" data-c="all">전체<span><?= count($all) ?></span></button><?php foreach ($cats as $c): if (empty($counts[$c])) continue; ?><button type="button" aria-pressed="false" data-c="<?= $e($c) ?>"><?= $e($c) ?><span><?= $counts[$c] ?></span></button><?php endforeach; ?></div>
+    <ul class="insl__l">
+<?php if ($featured) echo str_replace('<li ', '<li hidden data-top ', pub_card($featured)); foreach ($list as $a) echo pub_card($a); ?>    </ul>
+  </section>
 <?= pub_partial('index-end') ?>
 <?php
 $MAIN = ob_get_clean();
-$PAGE = ['current' => 'insights', 'css_mid' => ['pages/insights.css'], 'meta' => $META, 'after' => pub_partial('index-script')];
+$PAGE = ['current' => 'insights', 'meta' => $META];

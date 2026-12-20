@@ -262,7 +262,15 @@
 (function () {
   if (location.protocol === 'file:' || /^\/(admin|api)\b/.test(location.pathname)) return;
   try {
-    const body = JSON.stringify({ p: location.pathname });
+    /* r: 외부 유입 주소(서버에서 호스트명만 남김) · u: utm_* · e: 이 탭의 첫 페이지(진입)인지 */
+    const qs = new URLSearchParams(location.search), u = {};
+    ['source', 'medium', 'campaign'].forEach(k => { const v = qs.get('utm_' + k); if (v) u[k] = v.slice(0, 150); });
+    /* 진입 = 이 탭의 첫 페이지, 또는 UTM 링크·다른 사이트에서 새로 들어온 경우(같은 탭이라도 새 유입으로 센다) */
+    let ext = false;
+    try { ext = !!document.referrer && new URL(document.referrer).host !== location.host; } catch (e) {}
+    let entry = 1;
+    try { entry = (!sessionStorage.getItem('gf_seen') || ext || Object.keys(u).length) ? 1 : 0; sessionStorage.setItem('gf_seen', '1'); } catch (e) {}
+    const body = JSON.stringify({ p: location.pathname, r: entry ? document.referrer : '', u, e: entry });
     if (navigator.sendBeacon) navigator.sendBeacon('/api/visit.php', new Blob([body], { type: 'application/json' }));
     else fetch('/api/visit.php', { method: 'POST', body, keepalive: true }).catch(() => {});
   } catch (e) {}

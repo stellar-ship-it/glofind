@@ -72,16 +72,13 @@ $csrf = csrf_token();
   <meta name="robots" content="noindex, nofollow">
   <title>로그인 — Glofind Admin</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="assets/css/admin.css?v=20260914c">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261125c">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261125c">
 </head>
 <body class="login-body">
 <main class="login">
-  <div class="login__brand">
-    <img src="/assets/images/logo-dark.webp" alt="Glofind" width="131" height="30">
-    <p class="micro">Admin Console</p>
-  </div>
   <div class="login__card">
+    <div class="login__logo"><img src="/assets/media/logo-dark.svg" alt="Glofind" width="150" height="30"><i aria-hidden="true"></i></div>
     <h1><?= $setupMode ? '관리자 비밀번호 설정' : '관리자 로그인' ?></h1>
     <p class="login__sub"><?= $setupMode ? '최초 접속입니다. 사용할 비밀번호를 만들어주세요.' : '관리자 계정으로 로그인하세요.' ?></p>
 

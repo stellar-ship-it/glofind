@@ -18,4 +18,21 @@ if ($path !== '/' && !str_ends_with($path, '/') && is_dir($root . $path)) {
     header('Location: ' . $path . '/' . ($qs !== '' ? '?' . $qs : ''), true, 301);
     exit;
 }
+/* 영상 구간 요청: 내장 서버는 Range 를 지원하지 않아 사파리에서 영상이 재생되지 않는다 */
+$file = realpath($root . $path);
+if ($file && str_ends_with($file, '.mp4') && str_starts_with($file, realpath($root) . '/') && preg_match('/^bytes=(\d+)-(\d*)$/', $_SERVER['HTTP_RANGE'] ?? '', $m)) {
+    $size = filesize($file);
+    $from = (int) $m[1];
+    $to = min($m[2] === '' ? $size - 1 : (int) $m[2], $size - 1);
+    if ($from > $to) { http_response_code(416); header("Content-Range: bytes */$size"); exit; }
+    http_response_code(206);
+    header('Content-Type: video/mp4');
+    header('Accept-Ranges: bytes');
+    header("Content-Range: bytes $from-$to/$size");
+    header('Content-Length: ' . ($to - $from + 1));
+    $f = fopen($file, 'rb');
+    fseek($f, $from);
+    for ($left = $to - $from + 1; $left > 0 && !feof($f) && !connection_aborted(); $left -= 65536) echo fread($f, min(65536, $left));
+    exit;
+}
 return false;

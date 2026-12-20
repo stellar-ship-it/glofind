@@ -1,10 +1,6 @@
 <?php
 $page = array (
   'current' => 'insights',
-  'css_mid' => 
-  array (
-    0 => 'pages/insights.css',
-  ),
   'meta' => '  <title>B2B 글로벌 SNS 채널 선택 가이드 | Glofind</title>
   <meta name="description" content="B2B 글로벌 SNS는 LinkedIn·Instagram·YouTube 중 무엇부터 열어야 할까요. 채널별 도달 대상과 리드 전환 경로 비교표, 제품 유형별 판단 기준, 초기 6개월 운영 순서와 콘텐츠 재활용 구조를 정리했습니다.">
   <meta name="keywords" content="B2B 글로벌 SNS, LinkedIn 마케팅, 해외 SNS 운영, B2B 콘텐츠 마케팅, 글로벌 인스타그램, 유튜브 B2B, 해외 브랜드 채널">
@@ -35,7 +31,7 @@ $page = array (
             "name": "글로파인드",
             "alternateName": "Glofind",
             "url": "https://glo-find.com/",
-            "logo": "https://glo-find.com/assets/images/logo-light.webp",
+            "logo": "https://glo-find.com/assets/images/logo.png",
             "email": "hetos@glo-find.com",
             "description": "B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.",
             "sameAs": [
@@ -65,7 +61,7 @@ $page = array (
                 {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Insights",
+                    "name": "인사이트",
                     "item": "https://glo-find.com/insights/"
                 },
                 {
@@ -190,43 +186,16 @@ layout_head($page);
 <main id="main">
 <article>
 
-<section class="page-hero" aria-labelledby="page-h1">
-  <div class="container">
-    <nav class="page-hero__crumb" aria-label="breadcrumb">
-      <i aria-hidden="true"></i>
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/insights/">Insights</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">브랜드 미디어</span>
-    </nav>
-    <div class="page-hero__grid">
-      <div>
-        <p class="label reveal">브랜드 미디어</p>
-        <h1 class="t-display-2 m-split ins-title" id="page-h1">B2B 글로벌 SNS 채널 선택 가이드 — 다 열지 말고 하나부터</h1>
-      </div>
-      <div>
-        <p class="ins-meta reveal"><span class="tag">글로파인드 전략팀</span><span class="tag"><time datetime="2026-07-07">2026. 07. 07</time></span><span class="tag">10분 읽기</span></p>
-        <p class="t-lead reveal">B2B 글로벌 SNS는 세 채널을 동시에 여는 대신, 바이어의 구매 검토 동선과 겹치는 채널 하나를 골라 최소 6개월간 같은 리듬으로 운영한 뒤 확장하는 순서가 안전합니다.</p>
-      </div>
-    </div>
-  </div>
+<section class="cs top top--art" aria-labelledby="t">
+  <nav class="crumb" aria-label="현재 위치"><a href="/insights/">인사이트</a> · 브랜드 미디어</nav>
+  <h1 id="t">B2B 글로벌 SNS 채널 선택 가이드 — 다 열지 말고 하나부터</h1>
+  <div class="top__side"><p>B2B 글로벌 SNS는 세 채널을 동시에 여는 대신, 바이어의 구매 검토 동선과 겹치는 채널 하나를 골라 최소 6개월간 같은 리듬으로 운영한 뒤 확장하는 순서가 안전합니다.</p><p class="tags">글로파인드 전략팀 · <time datetime="2026-07-07">2026. 07. 07</time> · 10분 읽기</p></div>
 </section>
 
-<div class="ins-hero">
-  <div class="container">
-    <figure class="ins-hero__fig reveal-media">
-      <img src="/assets/images/insights/global-sns-channel-guide-hero.webp" alt="B2B 글로벌 SNS 채널을 비교해 운영 우선순위를 정하는 마케팅 담당자" width="1600" height="900" fetchpriority="high" decoding="async">
-    </figure>
-  </div>
-</div>
-
-<section class="legal" aria-label="본문">
-  <div class="container">
-    <div class="legal__grid">
-
-      <nav class="legal__toc reveal" aria-label="목차" id="toc">
-        <p class="ins-toc__t">목차</p>
+<section class="cs artc" aria-label="본문">
+  <img class="artc__img" src="/assets/images/insights/global-sns-channel-guide-hero.webp" alt="B2B 글로벌 SNS 채널을 비교해 운영 우선순위를 정하는 마케팅 담당자" width="1600" height="900" fetchpriority="high" decoding="async">
+      <nav class="artc__toc" aria-label="목차" id="toc">
+        <b>목차</b>
         <a href="#summary">핵심 요약</a>
         <a href="#sec-1">채널을 왜 다 열면 안 되나요?</a>
         <a href="#sec-2">LinkedIn·Instagram·YouTube는 무엇이 다른가요?</a>
@@ -237,10 +206,10 @@ layout_head($page);
         <a href="#faq">자주 묻는 질문</a>
       </nav>
 
-      <div class="prose prose--article reveal">
+      <div class="prose">
         <div class="prose__summary" id="summary">
           <h2>핵심 요약</h2>
-          <ul role="list">
+          <ul>
             <li>B2B 글로벌 SNS의 성과는 개설한 채널 수가 아니라 한 채널을 유지한 기간에서 갈립니다.</li>
             <li>LinkedIn은 담당자 개인에게, Instagram은 브랜드 인상에, YouTube는 검색과 설명에 강한 채널이며 리드 전환 경로가 서로 다릅니다.</li>
             <li>설비·부품처럼 스펙 검토가 긴 제품은 LinkedIn, 비주얼이 구매를 좌우하는 소비재는 Instagram, 사용법 설명이 필요한 기술 제품은 YouTube가 1순위입니다.</li>
@@ -271,8 +240,8 @@ layout_head($page);
           <details><summary>채널을 늘려야 할 시점은 어떻게 판단하나요?</summary><div><p>첫 채널이 담당자의 즉흥적 판단 없이도 굴러가는 상태가 기준입니다. 반복 형식이 정해져 있고, 콘텐츠 소재가 미리 쌓여 있으며, 문의가 들어왔을 때 응대 담당자와 자료가 준비되어 있다면 확장을 검토할 수 있습니다. 반대로 매주 무엇을 올릴지 회의로 정하고 있다면 아직 이릅니다. 확장 시에도 새 채널을 처음부터 만들기보다, 기존 원본 콘텐츠를 변형해 채우는 구조를 먼저 설계하십시오.</p></div></details>
         </section>
         <div class="prose__links">
-          <p class="prose__links-t">함께 보면 좋은 페이지</p>
-          <ul role="list">
+          <p>함께 보면 좋은 페이지</p>
+          <ul>
             <li><a href="/services/media/">브랜드 미디어 운영 서비스</a></li>
             <li><a href="/services/influencer/">인플루언서 캠페인 서비스</a></li>
             <li><a href="/services/">글로파인드 서비스 전체 보기</a></li>
@@ -282,65 +251,27 @@ layout_head($page);
         </div>
         <div class="prose__cta">
           <p>어느 채널부터 열어야 할지 판단이 서지 않는다면, 제품과 바이어 동선을 기준으로 우선순위를 함께 정리해 드립니다.</p>
-          <a href="/#contact" class="arrow">전략 세션 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="/contact/" class="btn">전략 세션 신청</a>
         </div>
 
       </div>
-    </div>
-  </div>
 </section>
 
 </article>
 
-<section class="ins-related" aria-labelledby="rel-heading">
-  <div class="container">
-    <div class="ins-related__head">
-      <h2 class="t-h2 m-split" id="rel-heading">함께 읽으면 좋은 아티클</h2>
-    </div>
-    <div class="ins-grid">
-  <article class="ins-card reveal" data-cat="브랜드 미디어">
-    <a href="/insights/localization-vs-translation/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/localization-vs-translation-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">브랜드 미디어</span><span class="tag"><time datetime="2026-06-30">2026. 06. 30</time></span></p>
-      <h3><a href="/insights/localization-vs-translation/">번역과 현지화는 다르다 — 국·영문 투트랙 운영법</a></h3>
-      <p class="ins-card__desc">영문 페이지를 만들었는데 문의가 없다면 번역 품질이 아니라 앵글의 문제일 가능성이 큽니다. 번역과 현지화의 차이, 현지화해야 할 6가지 요소, 국·영문 계정 분리 기준을 정리했습니다.</p>
-      <p class="ins-card__foot"><span>10분 읽기</span><a href="/insights/localization-vs-translation/" class="arrow" aria-label="번역과 현지화는 다르다 — 국·영문 투트랙 운영법 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="SEO · AI 검색">
-    <a href="/insights/geo-complete-guide-2026/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">SEO · AI 검색</span><span class="tag"><time datetime="2026-08-18">2026. 08. 18</time></span></p>
-      <h3><a href="/insights/geo-complete-guide-2026/">2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</a></h3>
-      <p class="ins-card__desc">AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p>
-      <p class="ins-card__foot"><span>12분 읽기</span><a href="/insights/geo-complete-guide-2026/" class="arrow" aria-label="2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="SEO · AI 검색">
-    <a href="/insights/aeo-llms-txt-schema/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">SEO · AI 검색</span><span class="tag"><time datetime="2026-08-11">2026. 08. 11</time></span></p>
-      <h3><a href="/insights/aeo-llms-txt-schema/">AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</a></h3>
-      <p class="ins-card__desc">검색 결과 상단의 답변 영역과 AI 요약에 실리려면 글을 쓰는 방식부터 달라야 합니다. 2026년에 바뀐 규칙을 반영해 지금 유효한 AEO 실행 항목만 정리했습니다.</p>
-      <p class="ins-card__foot"><span>11분 읽기</span><a href="/insights/aeo-llms-txt-schema/" class="arrow" aria-label="AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-    </div>
-  </div>
+<section class="cs sub insl" aria-labelledby="rel-heading">
+  <div class="sub__head"><h2 id="rel-heading">함께 읽으면 좋은 아티클</h2></div>
+  <ul class="insl__l">
+    <li data-c="브랜드 미디어"><a href="/insights/localization-vs-translation/"><img src="/assets/images/insights/localization-vs-translation-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">브랜드 미디어</p><h3>번역과 현지화는 다르다 — 국⁠·​영문 투트랙 운영법</h3><p>영문 페이지를 만들었는데 문의가 없다면 번역 품질이 아니라 앵글의 문제일 가능성이 큽니다. 번역과 현지화의 차이, 현지화해야 할 6가지 요소, 국⁠·​영문 계정 분리 기준을 정리했습니다.</p><p class="tags"><time datetime="2026-06-30">2026. 06. 30</time> · 10분 읽기</p></div></a></li>
+    <li data-c="SEO · AI 검색"><a href="/insights/geo-complete-guide-2026/"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">SEO · AI 검색</p><h3>2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</h3><p>AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p><p class="tags"><time datetime="2026-08-18">2026. 08. 18</time> · 12분 읽기</p></div></a></li>
+    <li data-c="SEO · AI 검색"><a href="/insights/aeo-llms-txt-schema/"><img src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">SEO · AI 검색</p><h3>AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</h3><p>검색 결과 상단의 답변 영역과 AI 요약에 실리려면 글을 쓰는 방식부터 달라야 합니다. 2026년에 바뀐 규칙을 반영해 지금 유효한 AEO 실행 항목만 정리했습니다.</p><p class="tags"><time datetime="2026-08-11">2026. 08. 11</time> · 11분 읽기</p></div></a></li>
+  </ul>
 </section>
 
-<section class="cta is-dark" aria-labelledby="cta-heading">
-  <div class="container">
-    <div class="cta__grid">
-      <div>
-        <h2 class="t-h2 m-split" id="cta-heading">인사이트를 실행으로 연결합니다.</h2>
-        <p class="reveal">30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
-      </div>
-      <div class="cta__actions reveal-right">
-        <a href="/#contact" class="btn btn--solid">전략 세션 신청 →</a>
-      </div>
-    </div>
-  </div>
+<section class="cs deep ask" aria-labelledby="ask-h">
+  <h2 id="ask-h">인사이트를 실행으로 연결합니다.</h2>
+  <p>30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
+  <a class="btn" href="/contact/">전략 세션 신청</a>
 </section>
 
 </main>

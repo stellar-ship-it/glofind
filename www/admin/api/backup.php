@@ -39,4 +39,6 @@ try {
     json_out(['ok' => false, 'error' => '복원 실패: ' . $e->getMessage()], 500);
 }
 $written = publish_all($db);
+require_once __DIR__ . '/../lib/seo.php';
+try { seo_write_runtime($db); } catch (Throwable $e) { error_log('[backup] seo: ' . $e->getMessage()); }   // 복원된 SEO 덮어쓰기를 공개 페이지에 반영
 json_out(['ok' => true, 'insights' => $db->count('insights'), 'inquiries' => $db->count('inquiries'), 'written' => count($written)]);

@@ -1,10 +1,6 @@
 <?php
 $page = array (
   'current' => 'insights',
-  'css_mid' => 
-  array (
-    0 => 'pages/insights.css',
-  ),
   'meta' => '  <title>콘텐츠 현지화와 번역의 차이 · 투트랙 운영 | Glofind</title>
   <meta name="description" content="국문 콘텐츠를 그대로 영역하면 왜 해외에서 반응이 없을까요. 번역과 현지화의 차이, 한국 B2B 영문 콘텐츠의 전형적 문제, 현지화 6가지 체크리스트와 국·영문 계정 분리 기준을 정리했습니다.">
   <meta name="keywords" content="콘텐츠 현지화, 영문 콘텐츠, 글로벌 브랜드 메시지, 투트랙 채널 운영, 해외 마케팅 카피, 다국어 웹사이트, 영문 홈페이지">
@@ -35,7 +31,7 @@ $page = array (
             "name": "글로파인드",
             "alternateName": "Glofind",
             "url": "https://glo-find.com/",
-            "logo": "https://glo-find.com/assets/images/logo-light.webp",
+            "logo": "https://glo-find.com/assets/images/logo.png",
             "email": "hetos@glo-find.com",
             "description": "B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.",
             "sameAs": [
@@ -65,7 +61,7 @@ $page = array (
                 {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Insights",
+                    "name": "인사이트",
                     "item": "https://glo-find.com/insights/"
                 },
                 {
@@ -190,43 +186,16 @@ layout_head($page);
 <main id="main">
 <article>
 
-<section class="page-hero" aria-labelledby="page-h1">
-  <div class="container">
-    <nav class="page-hero__crumb" aria-label="breadcrumb">
-      <i aria-hidden="true"></i>
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/insights/">Insights</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">브랜드 미디어</span>
-    </nav>
-    <div class="page-hero__grid">
-      <div>
-        <p class="label reveal">브랜드 미디어</p>
-        <h1 class="t-display-2 m-split ins-title" id="page-h1">번역과 현지화는 다르다 — 국·영문 투트랙 운영법</h1>
-      </div>
-      <div>
-        <p class="ins-meta reveal"><span class="tag">글로파인드 전략팀</span><span class="tag"><time datetime="2026-06-30">2026. 06. 30</time></span><span class="tag">10분 읽기</span></p>
-        <p class="t-lead reveal">번역은 문장을 다른 언어로 옮기는 작업이고, 콘텐츠 현지화는 메시지의 앵글과 근거·사례·표기·CTA를 현지 바이어 기준으로 다시 설계하는 작업입니다. 해외 반응은 대개 후자에서 갈립니다.</p>
-      </div>
-    </div>
-  </div>
+<section class="cs top top--art" aria-labelledby="t">
+  <nav class="crumb" aria-label="현재 위치"><a href="/insights/">인사이트</a> · 브랜드 미디어</nav>
+  <h1 id="t">번역과 현지화는 다르다 — 국⁠·​영문 투트랙 운영법</h1>
+  <div class="top__side"><p>번역은 문장을 다른 언어로 옮기는 작업이고, 콘텐츠 현지화는 메시지의 앵글과 근거⁠·​사례⁠·​표기⁠·​CTA를 현지 바이어 기준으로 다시 설계하는 작업입니다. 해외 반응은 대개 후자에서 갈립니다.</p><p class="tags">글로파인드 전략팀 · <time datetime="2026-06-30">2026. 06. 30</time> · 10분 읽기</p></div>
 </section>
 
-<div class="ins-hero">
-  <div class="container">
-    <figure class="ins-hero__fig reveal-media">
-      <img src="/assets/images/insights/localization-vs-translation-hero.webp" alt="국문 원고와 영문 콘텐츠를 나란히 놓고 현지화 방향을 검토하는 장면" width="1600" height="900" fetchpriority="high" decoding="async">
-    </figure>
-  </div>
-</div>
-
-<section class="legal" aria-label="본문">
-  <div class="container">
-    <div class="legal__grid">
-
-      <nav class="legal__toc reveal" aria-label="목차" id="toc">
-        <p class="ins-toc__t">목차</p>
+<section class="cs artc" aria-label="본문">
+  <img class="artc__img" src="/assets/images/insights/localization-vs-translation-hero.webp" alt="국문 원고와 영문 콘텐츠를 나란히 놓고 현지화 방향을 검토하는 장면" width="1600" height="900" fetchpriority="high" decoding="async">
+      <nav class="artc__toc" aria-label="목차" id="toc">
+        <b>목차</b>
         <a href="#summary">핵심 요약</a>
         <a href="#sec-1">번역과 현지화는 무엇이 다른가요?</a>
         <a href="#sec-2">한국 B2B 기업의 영문 콘텐츠는 왜 반응이 없나요?</a>
@@ -237,10 +206,10 @@ layout_head($page);
         <a href="#faq">자주 묻는 질문</a>
       </nav>
 
-      <div class="prose prose--article reveal">
+      <div class="prose">
         <div class="prose__summary" id="summary">
           <h2>핵심 요약</h2>
-          <ul role="list">
+          <ul>
             <li>번역은 언어를 바꾸는 작업이고 현지화는 메시지의 구조와 근거를 바꾸는 작업이므로, 두 작업은 필요한 인력과 산출물이 다릅니다.</li>
             <li>한국 B2B 영문 콘텐츠가 반응을 얻지 못하는 가장 흔한 원인은 문장 품질이 아니라 스펙 나열 중심의 앵글입니다.</li>
             <li>현지화 대상은 문장이 아니라 메시지 앵글, 사례, 단위·규격·인증, 거래 조건 표기, 시각 소재, CTA 형태입니다.</li>
@@ -271,8 +240,8 @@ layout_head($page);
           <details><summary>국문 계정을 접고 영문 계정만 운영해도 되나요?</summary><div><p>국내 매출 비중과 채용 계획을 함께 봐야 합니다. 국내 고객사와 지원사업 담당자, 채용 지원자가 회사를 확인하는 경로가 국문 계정뿐이라면 유지하는 편이 안전합니다. 다만 두 계정을 모두 방치하는 것보다는 한쪽에 집중하는 편이 낫습니다. 국문 계정은 발행 빈도를 낮춰 최소한의 갱신만 유지하고, 신규 콘텐츠 제작 리소스는 영문 쪽으로 옮기는 단계적 전환을 권합니다.</p></div></details>
         </section>
         <div class="prose__links">
-          <p class="prose__links-t">함께 보면 좋은 페이지</p>
-          <ul role="list">
+          <p>함께 보면 좋은 페이지</p>
+          <ul>
             <li><a href="/services/media/">브랜드 미디어 운영 서비스</a></li>
             <li><a href="/services/seo-geo-aeo/">SEO · GEO · AEO 서비스</a></li>
             <li><a href="/services/">글로파인드 서비스 전체 보기</a></li>
@@ -282,65 +251,27 @@ layout_head($page);
         </div>
         <div class="prose__cta">
           <p>영문 콘텐츠에 반응이 없는 이유를 찾고 있다면, 현재 페이지와 계정을 기준으로 현지화 범위를 함께 진단해 드립니다.</p>
-          <a href="/#contact" class="arrow">전략 세션 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="/contact/" class="btn">전략 세션 신청</a>
         </div>
 
       </div>
-    </div>
-  </div>
 </section>
 
 </article>
 
-<section class="ins-related" aria-labelledby="rel-heading">
-  <div class="container">
-    <div class="ins-related__head">
-      <h2 class="t-h2 m-split" id="rel-heading">함께 읽으면 좋은 아티클</h2>
-    </div>
-    <div class="ins-grid">
-  <article class="ins-card reveal" data-cat="브랜드 미디어">
-    <a href="/insights/global-sns-channel-guide/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/global-sns-channel-guide-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">브랜드 미디어</span><span class="tag"><time datetime="2026-07-07">2026. 07. 07</time></span></p>
-      <h3><a href="/insights/global-sns-channel-guide/">B2B 글로벌 SNS 채널 선택 가이드 — 다 열지 말고 하나부터</a></h3>
-      <p class="ins-card__desc">채널을 세 개 여는 것보다 한 개를 6개월 유지하는 편이 낫습니다. LinkedIn·Instagram·YouTube의 도달 대상과 전환 경로를 비교하고, 제품 유형별로 어느 채널부터 시작할지 판단 기준을 정리했습니다.</p>
-      <p class="ins-card__foot"><span>10분 읽기</span><a href="/insights/global-sns-channel-guide/" class="arrow" aria-label="B2B 글로벌 SNS 채널 선택 가이드 — 다 열지 말고 하나부터 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="SEO · AI 검색">
-    <a href="/insights/geo-complete-guide-2026/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">SEO · AI 검색</span><span class="tag"><time datetime="2026-08-18">2026. 08. 18</time></span></p>
-      <h3><a href="/insights/geo-complete-guide-2026/">2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</a></h3>
-      <p class="ins-card__desc">AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p>
-      <p class="ins-card__foot"><span>12분 읽기</span><a href="/insights/geo-complete-guide-2026/" class="arrow" aria-label="2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="SEO · AI 검색">
-    <a href="/insights/aeo-llms-txt-schema/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">SEO · AI 검색</span><span class="tag"><time datetime="2026-08-11">2026. 08. 11</time></span></p>
-      <h3><a href="/insights/aeo-llms-txt-schema/">AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</a></h3>
-      <p class="ins-card__desc">검색 결과 상단의 답변 영역과 AI 요약에 실리려면 글을 쓰는 방식부터 달라야 합니다. 2026년에 바뀐 규칙을 반영해 지금 유효한 AEO 실행 항목만 정리했습니다.</p>
-      <p class="ins-card__foot"><span>11분 읽기</span><a href="/insights/aeo-llms-txt-schema/" class="arrow" aria-label="AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-    </div>
-  </div>
+<section class="cs sub insl" aria-labelledby="rel-heading">
+  <div class="sub__head"><h2 id="rel-heading">함께 읽으면 좋은 아티클</h2></div>
+  <ul class="insl__l">
+    <li data-c="브랜드 미디어"><a href="/insights/global-sns-channel-guide/"><img src="/assets/images/insights/global-sns-channel-guide-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">브랜드 미디어</p><h3>B2B 글로벌 SNS 채널 선택 가이드 — 다 열지 말고 하나부터</h3><p>채널을 세 개 여는 것보다 한 개를 6개월 유지하는 편이 낫습니다. LinkedIn⁠·​Instagram⁠·​YouTube의 도달 대상과 전환 경로를 비교하고, 제품 유형별로 어느 채널부터 시작할지 판단 기준을 정리했습니다.</p><p class="tags"><time datetime="2026-07-07">2026. 07. 07</time> · 10분 읽기</p></div></a></li>
+    <li data-c="SEO · AI 검색"><a href="/insights/geo-complete-guide-2026/"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">SEO · AI 검색</p><h3>2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</h3><p>AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p><p class="tags"><time datetime="2026-08-18">2026. 08. 18</time> · 12분 읽기</p></div></a></li>
+    <li data-c="SEO · AI 검색"><a href="/insights/aeo-llms-txt-schema/"><img src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">SEO · AI 검색</p><h3>AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</h3><p>검색 결과 상단의 답변 영역과 AI 요약에 실리려면 글을 쓰는 방식부터 달라야 합니다. 2026년에 바뀐 규칙을 반영해 지금 유효한 AEO 실행 항목만 정리했습니다.</p><p class="tags"><time datetime="2026-08-11">2026. 08. 11</time> · 11분 읽기</p></div></a></li>
+  </ul>
 </section>
 
-<section class="cta is-dark" aria-labelledby="cta-heading">
-  <div class="container">
-    <div class="cta__grid">
-      <div>
-        <h2 class="t-h2 m-split" id="cta-heading">인사이트를 실행으로 연결합니다.</h2>
-        <p class="reveal">30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
-      </div>
-      <div class="cta__actions reveal-right">
-        <a href="/#contact" class="btn btn--solid">전략 세션 신청 →</a>
-      </div>
-    </div>
-  </div>
+<section class="cs deep ask" aria-labelledby="ask-h">
+  <h2 id="ask-h">인사이트를 실행으로 연결합니다.</h2>
+  <p>30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
+  <a class="btn" href="/contact/">전략 세션 신청</a>
 </section>
 
 </main>

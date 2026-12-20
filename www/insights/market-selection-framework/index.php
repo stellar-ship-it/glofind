@@ -1,10 +1,6 @@
 <?php
 $page = array (
   'current' => 'insights',
-  'css_mid' => 
-  array (
-    0 => 'pages/insights.css',
-  ),
   'meta' => '  <title>해외 시장 선정 5단계 프레임워크 | Glofind</title>
   <meta name="description" content="해외 시장 선정을 감이 아니라 스코어링으로 결정하는 5단계 프레임워크. 시장 매력도와 진입 난이도 2축, 가중치 평가표, 무료 데이터 소스, 숏리스트 소액 검증까지 실무 순서로 정리했습니다.">
   <meta name="keywords" content="해외 시장 선정, 해외진출 전략, 수출 시장 조사, 시장 우선순위, 진출 국가 선정, B2B 해외진출, 해외 시장 조사 방법">
@@ -35,7 +31,7 @@ $page = array (
             "name": "글로파인드",
             "alternateName": "Glofind",
             "url": "https://glo-find.com/",
-            "logo": "https://glo-find.com/assets/images/logo-light.webp",
+            "logo": "https://glo-find.com/assets/images/logo.png",
             "email": "hetos@glo-find.com",
             "description": "B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.",
             "sameAs": [
@@ -65,7 +61,7 @@ $page = array (
                 {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Insights",
+                    "name": "인사이트",
                     "item": "https://glo-find.com/insights/"
                 },
                 {
@@ -190,43 +186,16 @@ layout_head($page);
 <main id="main">
 <article>
 
-<section class="page-hero" aria-labelledby="page-h1">
-  <div class="container">
-    <nav class="page-hero__crumb" aria-label="breadcrumb">
-      <i aria-hidden="true"></i>
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/insights/">Insights</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">해외 진출 전략</span>
-    </nav>
-    <div class="page-hero__grid">
-      <div>
-        <p class="label reveal">해외 진출 전략</p>
-        <h1 class="t-display-2 m-split ins-title" id="page-h1">해외 시장 선정 5단계 프레임워크 — 감이 아니라 점수로 정하는 법</h1>
-      </div>
-      <div>
-        <p class="ins-meta reveal"><span class="tag">글로파인드 전략팀</span><span class="tag"><time datetime="2026-07-28">2026. 07. 28</time></span><span class="tag">11분 읽기</span></p>
-        <p class="t-lead reveal">해외 시장 선정은 시장 매력도와 진입 난이도를 항목별 가중치로 점수화한 뒤, 롱리스트 10~15개국에서 숏리스트 2~3개를 남기고 소액 예산으로 반응을 검증하는 5단계 절차로 결정합니다.</p>
-      </div>
-    </div>
-  </div>
+<section class="cs top top--art" aria-labelledby="t">
+  <nav class="crumb" aria-label="현재 위치"><a href="/insights/">인사이트</a> · 해외 진출 전략</nav>
+  <h1 id="t">해외 시장 선정 5단계 프레임워크 — 감이 아니라 점수로 정하는 법</h1>
+  <div class="top__side"><p>해외 시장 선정은 시장 매력도와 진입 난이도를 항목별 가중치로 점수화한 뒤, 롱리스트 10~15개국에서 숏리스트 2~3개를 남기고 소액 예산으로 반응을 검증하는 5단계 절차로 결정합니다.</p><p class="tags">글로파인드 전략팀 · <time datetime="2026-07-28">2026. 07. 28</time> · 11분 읽기</p></div>
 </section>
 
-<div class="ins-hero">
-  <div class="container">
-    <figure class="ins-hero__fig reveal-media">
-      <img src="/assets/images/insights/market-selection-framework-hero.webp" alt="해외 시장 선정을 위해 국가 후보를 비교 검토하는 전략 회의 장면" width="1600" height="900" fetchpriority="high" decoding="async">
-    </figure>
-  </div>
-</div>
-
-<section class="legal" aria-label="본문">
-  <div class="container">
-    <div class="legal__grid">
-
-      <nav class="legal__toc reveal" aria-label="목차" id="toc">
-        <p class="ins-toc__t">목차</p>
+<section class="cs artc" aria-label="본문">
+  <img class="artc__img" src="/assets/images/insights/market-selection-framework-hero.webp" alt="해외 시장 선정을 위해 국가 후보를 비교 검토하는 전략 회의 장면" width="1600" height="900" fetchpriority="high" decoding="async">
+      <nav class="artc__toc" aria-label="목차" id="toc">
+        <b>목차</b>
         <a href="#summary">핵심 요약</a>
         <a href="#sec-1">해외 시장은 왜 감으로 고르면 안 되나요?</a>
         <a href="#sec-2">시장 매력도와 진입 난이도, 왜 두 축으로 보나요?</a>
@@ -237,10 +206,10 @@ layout_head($page);
         <a href="#faq">자주 묻는 질문</a>
       </nav>
 
-      <div class="prose prose--article reveal">
+      <div class="prose">
         <div class="prose__summary" id="summary">
           <h2>핵심 요약</h2>
-          <ul role="list">
+          <ul>
             <li>해외 시장 선정은 시장 매력도와 진입 난이도라는 두 축을 동시에 보는 작업이며, 한 축만 보면 판단이 왜곡됩니다.</li>
             <li>가중치 스코어링 표는 평가 항목·가중치·확인 방법·점수 기준 네 열을 갖출 때 팀 안에서 재현 가능한 결론을 만듭니다.</li>
             <li>관세청 수출입 통계, KOTRA 해외시장뉴스, Google Trends, 자사 GA4 국가별 유입은 추가 비용 없이 쓸 수 있는 1차 데이터 소스입니다.</li>
@@ -271,8 +240,8 @@ layout_head($page);
           <details><summary>시장 선정 결과는 언제 다시 검토해야 하나요?</summary><div><p>검증 예산을 집행한 직후, 그리고 최소 반기마다 한 번씩 재검토를 권합니다. 관세·규제 변화, 환율, 현지 유통 구조 변동은 점수표의 항목 값을 바꾸기 때문입니다. 처음 만든 표를 폐기하지 말고 같은 양식에 갱신하면, 판단이 어떤 근거에서 바뀌었는지 추적할 수 있어 내부 보고와 인수인계가 훨씬 수월해집니다. 점수가 크게 움직인 항목만 따로 표시해 두면 다음 회의의 논점이 명확해집니다.</p></div></details>
         </section>
         <div class="prose__links">
-          <p class="prose__links-t">함께 보면 좋은 페이지</p>
-          <ul role="list">
+          <p>함께 보면 좋은 페이지</p>
+          <ul>
             <li><a href="/services/gtm/">해외 진출 전략 수립 서비스</a></li>
             <li><a href="/services/ads/">퍼포먼스 광고 서비스</a></li>
             <li><a href="/services/">글로파인드 서비스 전체 보기</a></li>
@@ -282,65 +251,27 @@ layout_head($page);
         </div>
         <div class="prose__cta">
           <p>진출 후보 국가를 어떻게 좁혀야 할지 막혀 있다면, 보유하신 데이터로 함께 점수표를 만들어 드립니다.</p>
-          <a href="/#contact" class="arrow">전략 세션 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="/contact/" class="btn">전략 세션 신청</a>
         </div>
 
       </div>
-    </div>
-  </div>
 </section>
 
 </article>
 
-<section class="ins-related" aria-labelledby="rel-heading">
-  <div class="container">
-    <div class="ins-related__head">
-      <h2 class="t-h2 m-split" id="rel-heading">함께 읽으면 좋은 아티클</h2>
-    </div>
-    <div class="ins-grid">
-  <article class="ins-card reveal" data-cat="해외 진출 전략">
-    <a href="/insights/b2b-buyer-icp/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/b2b-buyer-icp-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">해외 진출 전략</span><span class="tag"><time datetime="2026-07-21">2026. 07. 21</time></span></p>
-      <h3><a href="/insights/b2b-buyer-icp/">B2B 해외 바이어 ICP·페르소나 정의법 — 예산이 새기 전에 할 일</a></h3>
-      <p class="ins-card__desc">ICP 없이 시작한 광고는 클릭만 남기고 문의를 남기지 않습니다. ICP와 페르소나의 차이, ICP 항목 체크리스트, 기존 거래처 10~20건에서 ICP를 역산하는 절차를 정리했습니다.</p>
-      <p class="ins-card__foot"><span>11분 읽기</span><a href="/insights/b2b-buyer-icp/" class="arrow" aria-label="B2B 해외 바이어 ICP·페르소나 정의법 — 예산이 새기 전에 할 일 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="SEO · AI 검색">
-    <a href="/insights/geo-complete-guide-2026/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">SEO · AI 검색</span><span class="tag"><time datetime="2026-08-18">2026. 08. 18</time></span></p>
-      <h3><a href="/insights/geo-complete-guide-2026/">2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</a></h3>
-      <p class="ins-card__desc">AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p>
-      <p class="ins-card__foot"><span>12분 읽기</span><a href="/insights/geo-complete-guide-2026/" class="arrow" aria-label="2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="SEO · AI 검색">
-    <a href="/insights/aeo-llms-txt-schema/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">SEO · AI 검색</span><span class="tag"><time datetime="2026-08-11">2026. 08. 11</time></span></p>
-      <h3><a href="/insights/aeo-llms-txt-schema/">AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</a></h3>
-      <p class="ins-card__desc">검색 결과 상단의 답변 영역과 AI 요약에 실리려면 글을 쓰는 방식부터 달라야 합니다. 2026년에 바뀐 규칙을 반영해 지금 유효한 AEO 실행 항목만 정리했습니다.</p>
-      <p class="ins-card__foot"><span>11분 읽기</span><a href="/insights/aeo-llms-txt-schema/" class="arrow" aria-label="AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-    </div>
-  </div>
+<section class="cs sub insl" aria-labelledby="rel-heading">
+  <div class="sub__head"><h2 id="rel-heading">함께 읽으면 좋은 아티클</h2></div>
+  <ul class="insl__l">
+    <li data-c="해외 진출 전략"><a href="/insights/b2b-buyer-icp/"><img src="/assets/images/insights/b2b-buyer-icp-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">해외 진출 전략</p><h3>B2B 해외 바이어 ICP⁠·​페르소나 정의법 — 예산이 새기 전에 할 일</h3><p>ICP 없이 시작한 광고는 클릭만 남기고 문의를 남기지 않습니다. ICP와 페르소나의 차이, ICP 항목 체크리스트, 기존 거래처 10~20건에서 ICP를 역산하는 절차를 정리했습니다.</p><p class="tags"><time datetime="2026-07-21">2026. 07. 21</time> · 11분 읽기</p></div></a></li>
+    <li data-c="SEO · AI 검색"><a href="/insights/geo-complete-guide-2026/"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">SEO · AI 검색</p><h3>2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</h3><p>AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p><p class="tags"><time datetime="2026-08-18">2026. 08. 18</time> · 12분 읽기</p></div></a></li>
+    <li data-c="SEO · AI 검색"><a href="/insights/aeo-llms-txt-schema/"><img src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">SEO · AI 검색</p><h3>AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</h3><p>검색 결과 상단의 답변 영역과 AI 요약에 실리려면 글을 쓰는 방식부터 달라야 합니다. 2026년에 바뀐 규칙을 반영해 지금 유효한 AEO 실행 항목만 정리했습니다.</p><p class="tags"><time datetime="2026-08-11">2026. 08. 11</time> · 11분 읽기</p></div></a></li>
+  </ul>
 </section>
 
-<section class="cta is-dark" aria-labelledby="cta-heading">
-  <div class="container">
-    <div class="cta__grid">
-      <div>
-        <h2 class="t-h2 m-split" id="cta-heading">인사이트를 실행으로 연결합니다.</h2>
-        <p class="reveal">30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
-      </div>
-      <div class="cta__actions reveal-right">
-        <a href="/#contact" class="btn btn--solid">전략 세션 신청 →</a>
-      </div>
-    </div>
-  </div>
+<section class="cs deep ask" aria-labelledby="ask-h">
+  <h2 id="ask-h">인사이트를 실행으로 연결합니다.</h2>
+  <p>30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
+  <a class="btn" href="/contact/">전략 세션 신청</a>
 </section>
 
 </main>

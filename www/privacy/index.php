@@ -12,30 +12,12 @@ require dirname(__DIR__) . '/inc/layout.php';
 layout_head($page);
 ?>
 <main id="main">
-
-<section class="page-hero" aria-labelledby="page-h1">
-  <div class="container">
-    <nav class="page-hero__crumb" aria-label="breadcrumb">
-      <i aria-hidden="true"></i>
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">Privacy</span>
-    </nav>
-    <div class="page-hero__grid">
-      <h1 class="t-display-2 m-split" id="page-h1">개인정보<br>처리방침</h1>
-      <div>
-        <p class="t-lead reveal">글로파인드(이하 "회사")는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고, 이와 관련한 고충을 신속하게 처리하기 위해 다음과 같이 개인정보처리방침을 수립·공개합니다.</p>
-        <p class="reveal" style="margin-block-start:var(--s2);font-size:var(--fs-label);color:var(--ink-50)">시행일 · 2026년 10월 20일</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="legal" aria-label="개인정보처리방침 본문">
-  <div class="container">
-    <div class="legal__grid">
-
-      <nav class="legal__toc reveal" aria-label="목차">
+  <section class="cs top top--art" aria-labelledby="t">
+    <h1 id="t">개인정보처리방침</h1>
+    <div class="top__side"><p>글로파인드(이하 "회사")는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고, 이와 관련한 고충을 신속하게 처리하기 위해 다음과 같이 개인정보처리방침을 수립·공개합니다.</p><p class="tags">시행일 · 2026년 10월 20일</p></div>
+  </section>
+  <section class="cs artc" aria-label="개인정보처리방침 본문">
+    <nav class="artc__toc" aria-label="목차">
         <a href="#p1">1. 수집하는 개인정보 항목</a>
         <a href="#p2">2. 수집·이용 목적</a>
         <a href="#p3">3. 보유 및 이용 기간</a>
@@ -46,9 +28,8 @@ layout_head($page);
         <a href="#p8">8. 안전성 확보 조치</a>
         <a href="#p9">9. 개인정보 보호책임자</a>
         <a href="#p10">10. 고지의 의무</a>
-      </nav>
-
-      <article class="prose reveal">
+    </nav>
+    <div class="prose">
 
         <h2 id="p1">1. 수집하는 개인정보 항목</h2>
         <p>회사는 상담 신청 과정에서 아래 개인정보를 수집합니다.</p>
@@ -118,11 +99,7 @@ layout_head($page);
 
         <h2 id="p10">10. 고지의 의무</h2>
         <p>이 개인정보처리방침은 2026년 10월 20일부터 적용되며, 법령·정책 또는 보안 기술의 변경에 따라 내용의 추가·삭제 및 수정이 있을 시에는 변경 사항의 시행 7일 전부터 웹사이트를 통해 고지합니다.</p>
-
-      </article>
     </div>
-  </div>
-</section>
-
+  </section>
 </main>
 <?php layout_foot($page); ?>

@@ -1,10 +1,6 @@
 <?php
 $page = array (
   'current' => 'insights',
-  'css_mid' => 
-  array (
-    0 => 'pages/insights.css',
-  ),
   'meta' => '  <title>B2B 인플루언서 선택 5가지 기준: 버티컬 유튜버·산업 전문가 | Glofind</title>
   <meta name="description" content="B2B 인플루언서 마케팅은 팔로워 수가 아니라 의사결정자에게 닿는지로 판단합니다. 버티컬 유튜버·산업 전문가 선별 5가지 기준, B2C와의 차이 비교표, 협업 포맷, 접촉 메시지 원칙, 선행 지표 측정법을 정리했습니다.">
   <meta name="keywords" content="B2B 인플루언서 마케팅, 버티컬 유튜버, 산업 전문가 협업, B2B 리드, 소셜 셀링, B2B 인플루언서 선정">
@@ -35,7 +31,7 @@ $page = array (
             "name": "글로파인드",
             "alternateName": "Glofind",
             "url": "https://glo-find.com/",
-            "logo": "https://glo-find.com/assets/images/logo-light.webp",
+            "logo": "https://glo-find.com/assets/images/logo.png",
             "email": "hetos@glo-find.com",
             "description": "B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.",
             "sameAs": [
@@ -65,7 +61,7 @@ $page = array (
                 {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Insights",
+                    "name": "인사이트",
                     "item": "https://glo-find.com/insights/"
                 },
                 {
@@ -182,43 +178,16 @@ layout_head($page);
 <main id="main">
 <article>
 
-<section class="page-hero" aria-labelledby="page-h1">
-  <div class="container">
-    <nav class="page-hero__crumb" aria-label="breadcrumb">
-      <i aria-hidden="true"></i>
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/insights/">Insights</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">인플루언서</span>
-    </nav>
-    <div class="page-hero__grid">
-      <div>
-        <p class="label reveal">인플루언서</p>
-        <h1 class="t-display-2 m-split ins-title" id="page-h1">B2B 인플루언서 선택 5가지 기준: 버티컬 유튜버·산업 전문가</h1>
-      </div>
-      <div>
-        <p class="ins-meta reveal"><span class="tag">글로파인드 전략팀</span><span class="tag"><time datetime="2026-06-16">2026. 06. 16</time></span><span class="tag">10분 읽기</span></p>
-        <p class="t-lead reveal">B2B 인플루언서(버티컬 유튜버·산업 전문가)는 팔로워 수가 아니라 구독자·팔로워의 직군·직급 구성, 댓글에 오는 사람의 수준, 콘텐츠의 전문 깊이, 업계 내 오프라인 신뢰, 상업 협업 이력이라는 다섯 기준으로 선별합니다.</p>
-      </div>
-    </div>
-  </div>
+<section class="cs top top--art" aria-labelledby="t">
+  <nav class="crumb" aria-label="현재 위치"><a href="/insights/">인사이트</a> · 인플루언서</nav>
+  <h1 id="t">B2B 인플루언서 선택 5가지 기준: 버티컬 유튜버⁠·​산업 전문가</h1>
+  <div class="top__side"><p>B2B 인플루언서(버티컬 유튜버⁠·​산업 전문가)는 팔로워 수가 아니라 구독자⁠·​팔로워의 직군⁠·​직급 구성, 댓글에 오는 사람의 수준, 콘텐츠의 전문 깊이, 업계 내 오프라인 신뢰, 상업 협업 이력이라는 다섯 기준으로 선별합니다.</p><p class="tags">글로파인드 전략팀 · <time datetime="2026-06-16">2026. 06. 16</time> · 10분 읽기</p></div>
 </section>
 
-<div class="ins-hero">
-  <div class="container">
-    <figure class="ins-hero__fig reveal-media">
-      <img src="/assets/images/insights/linkedin-kol-selection-hero.webp" alt="업계 전문가가 콘퍼런스에서 동료 실무자들과 대화하는 B2B KOL 협업 장면" width="1600" height="900" fetchpriority="high" decoding="async">
-    </figure>
-  </div>
-</div>
-
-<section class="legal" aria-label="본문">
-  <div class="container">
-    <div class="legal__grid">
-
-      <nav class="legal__toc reveal" aria-label="목차" id="toc">
-        <p class="ins-toc__t">목차</p>
+<section class="cs artc" aria-label="본문">
+  <img class="artc__img" src="/assets/images/insights/linkedin-kol-selection-hero.webp" alt="업계 전문가가 콘퍼런스에서 동료 실무자들과 대화하는 B2B KOL 협업 장면" width="1600" height="900" fetchpriority="high" decoding="async">
+      <nav class="artc__toc" aria-label="목차" id="toc">
+        <b>목차</b>
         <a href="#summary">핵심 요약</a>
         <a href="#sec-1">B2B KOL은 B2C 인플루언서와 무엇이 다른가요?</a>
         <a href="#sec-2">버티컬 유튜버·산업 전문가는 어떤 기준으로 선별하나요?</a>
@@ -229,10 +198,10 @@ layout_head($page);
         <a href="#faq">자주 묻는 질문</a>
       </nav>
 
-      <div class="prose prose--article reveal">
+      <div class="prose">
         <div class="prose__summary" id="summary">
           <h2>핵심 요약</h2>
-          <ul role="list">
+          <ul>
             <li>B2B KOL의 영향력은 팔로워 수가 아니라 전문성에서 나오며, 판단 기준은 그 계정이 구매 의사결정자에게 닿는가입니다.</li>
             <li>댓글에 동료 전문가가 실명과 소속을 걸고 등장하는 계정은 업계 안에서 이미 검증된 신호를 갖고 있습니다.</li>
             <li>B2B KOL 협업은 제품 리뷰가 아니라 공동 웨비나, 인터뷰, 기술 아티클 공동 집필처럼 전문성을 공유하는 포맷이 맞습니다.</li>
@@ -262,8 +231,8 @@ layout_head($page);
           <details><summary>KOL 협업과 디지털 광고 중 무엇을 먼저 해야 하나요?</summary><div><p>목적에 따라 다릅니다. 지금 당장 반응 데이터를 확인하고 싶다면 광고가 빠르고, 업계 안에서 이름과 신뢰를 쌓는 것이 목적이라면 KOL 협업이 맞습니다. 실무에서는 둘을 함께 쓰는 경우가 많습니다. KOL과 만든 웨비나나 아티클을 광고 소재로 활용하면, 광고의 설득력과 콘텐츠의 수명이 함께 올라갑니다. 이때도 콘텐츠의 2차 활용 범위를 사전에 합의해 두어야 합니다.</p></div></details>
         </section>
         <div class="prose__links">
-          <p class="prose__links-t">함께 보면 좋은 페이지</p>
-          <ul role="list">
+          <p>함께 보면 좋은 페이지</p>
+          <ul>
             <li><a href="/services/influencer/">인플루언서 캠페인 서비스</a></li>
             <li><a href="/services/media/">브랜드 미디어 운영 서비스</a></li>
             <li><a href="/services/">글로파인드 서비스 전체 보기</a></li>
@@ -273,65 +242,27 @@ layout_head($page);
         </div>
         <div class="prose__cta">
           <p>협업할 만한 업계 전문가가 누구인지부터 막혀 있다면, 목표 시장 기준으로 KOL 후보와 선별 근거를 함께 정리해 드립니다.</p>
-          <a href="/#contact" class="arrow">전략 세션 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="/contact/" class="btn">전략 세션 신청</a>
         </div>
 
       </div>
-    </div>
-  </div>
 </section>
 
 </article>
 
-<section class="ins-related" aria-labelledby="rel-heading">
-  <div class="container">
-    <div class="ins-related__head">
-      <h2 class="t-h2 m-split" id="rel-heading">함께 읽으면 좋은 아티클</h2>
-    </div>
-    <div class="ins-grid">
-  <article class="ins-card reveal" data-cat="인플루언서">
-    <a href="/insights/sea-influencer-campaign/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/sea-influencer-campaign-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">인플루언서</span><span class="tag"><time datetime="2026-06-23">2026. 06. 23</time></span></p>
-      <h3><a href="/insights/sea-influencer-campaign/">동남아 인플루언서 캠페인 실행 가이드 — 선정·협상·계약·측정</a></h3>
-      <p class="ins-card__desc">동남아 인플루언서 캠페인은 팔로워 수가 아니라 목적과 검증으로 결정됩니다. 등급별 특성, 섭외 전 확인 항목, 계약서에 남길 조건, UTM으로 끊어 보는 측정까지 실행 순서대로 정리했습니다.</p>
-      <p class="ins-card__foot"><span>11분 읽기</span><a href="/insights/sea-influencer-campaign/" class="arrow" aria-label="동남아 인플루언서 캠페인 실행 가이드 — 선정·협상·계약·측정 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="SEO · AI 검색">
-    <a href="/insights/geo-complete-guide-2026/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">SEO · AI 검색</span><span class="tag"><time datetime="2026-08-18">2026. 08. 18</time></span></p>
-      <h3><a href="/insights/geo-complete-guide-2026/">2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</a></h3>
-      <p class="ins-card__desc">AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p>
-      <p class="ins-card__foot"><span>12분 읽기</span><a href="/insights/geo-complete-guide-2026/" class="arrow" aria-label="2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="SEO · AI 검색">
-    <a href="/insights/aeo-llms-txt-schema/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">SEO · AI 검색</span><span class="tag"><time datetime="2026-08-11">2026. 08. 11</time></span></p>
-      <h3><a href="/insights/aeo-llms-txt-schema/">AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</a></h3>
-      <p class="ins-card__desc">검색 결과 상단의 답변 영역과 AI 요약에 실리려면 글을 쓰는 방식부터 달라야 합니다. 2026년에 바뀐 규칙을 반영해 지금 유효한 AEO 실행 항목만 정리했습니다.</p>
-      <p class="ins-card__foot"><span>11분 읽기</span><a href="/insights/aeo-llms-txt-schema/" class="arrow" aria-label="AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-    </div>
-  </div>
+<section class="cs sub insl" aria-labelledby="rel-heading">
+  <div class="sub__head"><h2 id="rel-heading">함께 읽으면 좋은 아티클</h2></div>
+  <ul class="insl__l">
+    <li data-c="인플루언서"><a href="/insights/sea-influencer-campaign/"><img src="/assets/images/insights/sea-influencer-campaign-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">인플루언서</p><h3>동남아 인플루언서 캠페인 실행 가이드 — 선정⁠·​협상⁠·​계약⁠·​측정</h3><p>동남아 인플루언서 캠페인은 팔로워 수가 아니라 목적과 검증으로 결정됩니다. 등급별 특성, 섭외 전 확인 항목, 계약서에 남길 조건, UTM으로 끊어 보는 측정까지 실행 순서대로 정리했습니다.</p><p class="tags"><time datetime="2026-06-23">2026. 06. 23</time> · 11분 읽기</p></div></a></li>
+    <li data-c="SEO · AI 검색"><a href="/insights/geo-complete-guide-2026/"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">SEO · AI 검색</p><h3>2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</h3><p>AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p><p class="tags"><time datetime="2026-08-18">2026. 08. 18</time> · 12분 읽기</p></div></a></li>
+    <li data-c="SEO · AI 검색"><a href="/insights/aeo-llms-txt-schema/"><img src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">SEO · AI 검색</p><h3>AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</h3><p>검색 결과 상단의 답변 영역과 AI 요약에 실리려면 글을 쓰는 방식부터 달라야 합니다. 2026년에 바뀐 규칙을 반영해 지금 유효한 AEO 실행 항목만 정리했습니다.</p><p class="tags"><time datetime="2026-08-11">2026. 08. 11</time> · 11분 읽기</p></div></a></li>
+  </ul>
 </section>
 
-<section class="cta is-dark" aria-labelledby="cta-heading">
-  <div class="container">
-    <div class="cta__grid">
-      <div>
-        <h2 class="t-h2 m-split" id="cta-heading">인사이트를 실행으로 연결합니다.</h2>
-        <p class="reveal">30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
-      </div>
-      <div class="cta__actions reveal-right">
-        <a href="/#contact" class="btn btn--solid">전략 세션 신청 →</a>
-      </div>
-    </div>
-  </div>
+<section class="cs deep ask" aria-labelledby="ask-h">
+  <h2 id="ask-h">인사이트를 실행으로 연결합니다.</h2>
+  <p>30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
+  <a class="btn" href="/contact/">전략 세션 신청</a>
 </section>
 
 </main>

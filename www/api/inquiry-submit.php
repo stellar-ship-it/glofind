@@ -1,5 +1,5 @@
 <?php
-/* 상담 신청 폼 접수 — index/about/cases 의 #contact-form 이 JSON 으로 POST 한다. */
+/* 상담 신청 폼 접수 — 문의 페이지(/contact/)의 #contact-form 이 JSON 으로 POST 한다. */
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/db.php';
@@ -32,7 +32,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, '올바른 이메일�
 if (!$consent) out(false, '개인정보 수집·이용에 동의해주세요.', 422);
 
 $services = ['gtm' => '해외 진출 전략 수립', 'seo' => 'SEO · GEO · AEO', 'media' => '브랜드 미디어 운영',
-             'ads' => '퍼포먼스 광고', 'influencer' => '인플루언서 캠페인', 'bundle' => '복합 서비스'];
+             'ads' => '퍼포먼스 광고', 'influencer' => '인플루언서 캠페인', 'website' => '글로벌 홈페이지 제작', 'bundle' => '복합 서비스'];
 if (!isset($services[$service])) out(false, '서비스를 선택해주세요.', 422);
 
 try {

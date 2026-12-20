@@ -1,7 +1,6 @@
 <?php
 $page = [
     'current' => 'services',
-    'css_end' => ['css/pages/services.css'],
     'meta' => <<<'META'
   <title>검색 · AI 최적화 — SEO + GEO + AEO 통합 | Glofind</title>
   <meta name="description" content="Google 검색 최적화에 더해 ChatGPT·Perplexity 등 AI 검색에서도 브랜드가 인용되도록 설계합니다. SEO+GEO+AEO 통합 최적화.">
@@ -28,295 +27,55 @@ require dirname(__DIR__, 2) . '/inc/layout.php';
 layout_head($page);
 ?>
 <main id="main">
-<section class="page-hero" aria-labelledby="page-h1">
-  <div class="container">
-    <nav class="page-hero__crumb" aria-label="breadcrumb">
-      <i aria-hidden="true"></i>
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/services/">Services</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">SEO · GEO · AEO</span>
-    </nav>
-    <div class="page-hero__grid">
-      <h1 class="t-display-2 m-split" id="page-h1">검색 · AI 최적화<em>.</em><br>SEO + GEO + AEO</h1>
-      <div>
-        <p class="t-lead reveal">Google에서 검색되고, ChatGPT·Perplexity 같은 AI의 답변에도 우리 브랜드가 인용되게 만듭니다. 검색과 AI, 두 곳 모두에서 발견되는 구조를 설계합니다.</p>
-        <div class="page-hero__actions reveal">
-          <a href="/#contact" class="btn btn--solid">전략 세션 신청 →</a>
-          <a href="/cases/#case-foodwaste" class="btn btn--line">성공사례 보기</a>
-        </div>
-      </div>
-    </div>
-    <div class="svc-stats" aria-label="세 최적화의 역할">
-      <div class="svc-stat reveal"><b class="is-abbr">SEO</b><span>검색엔진 최적화<br>Google · Naver 검색 결과에 노출</span></div>
-      <div class="svc-stat reveal"><b class="is-abbr">GEO</b><span>생성형 검색 최적화<br>ChatGPT · Perplexity · Gemini 답변에 인용</span></div>
-      <div class="svc-stat reveal"><b class="is-abbr">AEO</b><span>답변형 검색 최적화<br>Google AI Overview · 피처드 스니펫에 채택</span></div>
-    </div>
-  </div>
-</section>
-
-
-<section class="svc" aria-labelledby="what-heading">
-  <div class="container">
-    <div class="split split--half">
-      <div class="split__text">
-        <p class="label reveal">무엇이 다른가요</p>
-        <h2 class="t-h2 m-split" id="what-heading">검색 노출과<br>AI 인용은<br>다른 일입니다</h2>
-        <p class="split__body reveal">예전에는 Google 검색 결과에 나오면 충분했습니다. 지금은 바이어가 결과 목록을 열기 전에 AI가 요약한 답을 먼저 읽습니다. 그 답 안에 우리 브랜드가 없으면, 검색 순위가 높아도 선택받지 못합니다.</p>
-        <p class="split__body reveal">SEO는 노출을, GEO는 인용을, AEO는 채택을 만듭니다. 같은 콘텐츠 한 편이 검색 결과 · AI 답변 · 상단 요약 세 곳에서 동시에 쓰이도록 하나의 구조로 설계합니다.</p>
-      </div>
-      <div class="rows reveal">
-        <div class="row"><span class="row__k">SEO</span><div><b>검색 결과 노출</b><span>Google · Naver 검색 결과에 잡히는 기반을 만듭니다. 키워드 · 메타 · 사이트 구조를 정리합니다.</span></div></div>
-        <div class="row"><span class="row__k">GEO</span><div><b>AI 답변 인용</b><span>ChatGPT · Perplexity · Gemini가 답할 때 우리 브랜드를 근거로 쓰도록 정보를 정리합니다.</span></div></div>
-        <div class="row"><span class="row__k">AEO</span><div><b>질문의 답으로 채택</b><span>Google 상단 요약(AI Overview · 스니펫)에 우리 문장이 그대로 올라가도록 콘텐츠를 구조화합니다.</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="svc svc--bg" aria-labelledby="do-heading">
-  <div class="container">
-    <div class="svc__head">
-      <p class="label reveal">What we do</p>
-      <h2 class="t-h2 m-split" id="do-heading">검색에 잡히고, AI에 인용되고,<br>답으로 채택되기까지</h2>
-      <p class="reveal">이름은 비슷하지만 나타나는 화면이 다릅니다. 각각 어디에 나오는지, 우리가 무엇을 하는지, 성과는 무엇으로 확인하는지를 정리했습니다.</p>
-    </div>
-    <div class="opts">
-    <article class="opt reveal">
-      <div class="opt__id">
-        <p class="opt__abbr" aria-hidden="true">SEO</p>
-        <h3 class="opt__q">구글에서 검색하면<br>우리 회사가 나오나요?</h3>
-        <p class="opt__def">검색 결과 상단에 오르도록 사이트의 기술과 콘텐츠를 정리하는 일입니다.</p>
-        <p class="opt__en">Search Engine Optimization</p>
-      </div>
-      <div class="opt__mock">
-        <div class="mock mock--search" aria-hidden="true">
-          <div class="mock__bar"><i></i><span>제품명 + 국가</span></div>
-          <div class="mock__row"><i></i><i class="w60"></i></div>
-          <div class="mock__row is-us"><em>우리 회사</em><i class="w70"></i></div>
-          <div class="mock__row"><i></i><i class="w50"></i></div>
-          <p class="mock__cap">검색 결과 상단에 우리 페이지가 오르게</p>
-        </div>
-      </div>
-      <div class="opt__work">
-        <p class="label">우리가 하는 일</p>
-        <ul class="opt__items"><li><strong>키워드 · 메타 설계</strong><span>페이지별 title · description을 설계해 적용</span></li><li><strong>기술 SEO</strong><span>robots · sitemap · canonical · 속도 · 모바일 대응</span></li><li><strong>내부 링크 구조</strong><span>주제 클러스터 기준으로 페이지 간 연결 정리</span></li><li><strong>색인 요청 · 확인</strong><span>Google · Naver · Bing 색인 요청 후 반영 여부 확인</span></li></ul>
-        <p class="opt__metrics"><span class="label">이렇게 확인합니다</span><b>색인율</b><b>노출수</b><b>CTR</b><b>평균 순위</b></p>
-      </div>
-    </article>
-    <article class="opt reveal">
-      <div class="opt__id">
-        <p class="opt__abbr" aria-hidden="true">GEO</p>
-        <h3 class="opt__q">ChatGPT에 물어보면<br>우리 회사를 말해주나요?</h3>
-        <p class="opt__def">AI가 답변을 만들 때 우리 회사를 출처로 가져다 쓰게 만드는 일입니다.</p>
-        <p class="opt__en">Generative Engine Optimization</p>
-      </div>
-      <div class="opt__mock">
-        <div class="mock mock--chat" aria-hidden="true">
-          <div class="mock__msg mock__msg--q">이 제품, 믿을 만한 한국 제조사 있어?</div>
-          <div class="mock__msg mock__msg--a"><i class="w90"></i><i class="w80"></i><span class="mock__src"><em>우리 회사</em> 출처 ↗</span></div>
-          <p class="mock__cap">AI가 답할 때 우리 회사를 근거로 쓰게</p>
-        </div>
-      </div>
-      <div class="opt__work">
-        <p class="label">우리가 하는 일</p>
-        <ul class="opt__items"><li><strong>llms.txt 설계</strong><span>AI 크롤러에 핵심 페이지와 인용 방향을 안내하는 파일</span></li><li><strong>엔티티 구조화</strong><span>회사 · 제품 · 카테고리를 AI가 식별하는 형태로 정리</span></li><li><strong>정보 일관성</strong><span>사이트 · 채널 · 외부 매체의 회사 정보 표기 통일</span></li><li><strong>신뢰도 콘텐츠</strong><span>사양 · 인증 · 적용 사례 등 출처로 쓰일 근거 자료 확보</span></li></ul>
-        <p class="opt__metrics"><span class="label">이렇게 확인합니다</span><b>브랜드 언급</b><b>출처 포함 여부</b></p>
-      </div>
-    </article>
-    <article class="opt reveal">
-      <div class="opt__id">
-        <p class="opt__abbr" aria-hidden="true">AEO</p>
-        <h3 class="opt__q">고객이 묻는 질문에<br>우리 페이지가 답으로 뜨나요?</h3>
-        <p class="opt__def">질문 한 줄에 바로 답이 되는 형태로 페이지를 쓰는 일입니다.</p>
-        <p class="opt__en">Answer Engine Optimization</p>
-      </div>
-      <div class="opt__mock">
-        <div class="mock mock--answer" aria-hidden="true">
-          <div class="mock__ask">Q. 이 장비는 어떤 인증이 필요한가요?</div>
-          <div class="mock__box is-us"><em>우리 페이지</em><i class="w90"></i><i class="w70"></i></div>
-          <p class="mock__cap">질문 바로 아래 답으로 우리 페이지가 채택되게</p>
-        </div>
-      </div>
-      <div class="opt__work">
-        <p class="label">우리가 하는 일</p>
-        <ul class="opt__items"><li><strong>질문형 제목</strong><span>고객이 실제로 묻는 문장을 그대로 제목에</span></li><li><strong>즉답 도입부</strong><span>결론 2~3문장을 글 앞에 먼저 제시</span></li><li><strong>구조화 본문</strong><span>소제목 · 표 · 목록으로 근거를 나눠 배치</span></li><li><strong>FAQ · 다음 행동</strong><span>질문–답변 쌍과 문의로 이어지는 연결</span></li></ul>
-        <p class="opt__metrics"><span class="label">이렇게 확인합니다</span><b>스니펫 채택</b><b>답변 적합도</b></p>
-      </div>
-    </article>
-    </div>
-  </div>
-</section>
-
-
-<section class="svc is-dark" aria-labelledby="process-heading">
-  <div class="container">
-    <div class="svc__head">
-      <p class="label reveal">Process</p>
-      <h2 class="t-h2 m-split" id="process-heading">진단에서 리포트까지<br>5단계로 진행합니다</h2>
-      <p class="reveal">각 단계가 끝날 때마다 확인할 수 있는 문서가 남습니다.</p>
-    </div>
-    <div class="hl hl--5">
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">Step 01</p>
-        <h3>현재 상태 진단</h3>
-        <p>지금 우리 사이트가 검색에서 얼마나 보이는지, AI 답변에 나오는지 먼저 확인합니다.</p>
-      </article>
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">Step 02</p>
-        <h3>기술 기반 세팅</h3>
-        <p>검색엔진과 AI가 사이트를 정확히 읽을 수 있도록 기본 설정(사이트맵 · 구조화 데이터 · llms.txt)을 정비합니다.</p>
-      </article>
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">Step 03</p>
-        <h3>콘텐츠 구조 설계</h3>
-        <p>바이어가 실제로 묻는 질문을 제목으로 삼고, 답을 먼저 쓰는 방식으로 페이지를 다시 짭니다.</p>
-      </article>
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">Step 04</p>
-        <h3>발행 · 신뢰 확보</h3>
-        <p>AI가 인용하기 좋은 아티클을 만들고, 외부 매체·리뷰에서의 언급을 쌓아 신뢰 신호를 만듭니다.</p>
-      </article>
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">Step 05</p>
-        <h3>월간 모니터링</h3>
-        <p>검색 순위와 AI 인용 여부, 유입과 문의를 매월 측정해 다음 달 할 일을 정합니다.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-
-<section class="svc svc--bg" aria-labelledby="del-heading">
-  <div class="container">
-    <div class="svc__head">
-      <p class="label reveal">Deliverables</p>
-      <h2 class="t-h2 m-split" id="del-heading">받게 되는 것</h2>
-    </div>
-    <div class="hl">
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">01</p>
-        <h3>진단 리포트</h3>
-        <p>검색 노출 · 기술 상태 · 콘텐츠 · AI 인용 여부를 지표로 정리한 현재 상태 보고서.</p>
-      </article>
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">02</p>
-        <h3>기술 세팅 완료 문서</h3>
-        <p>사이트맵 · robots · 구조화 데이터 · llms.txt 등 적용 내역과 반영 확인 결과.</p>
-      </article>
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">03</p>
-        <h3>콘텐츠 구조 가이드</h3>
-        <p>질문형 제목 · 즉답 · FAQ 구조로 페이지를 쓰는 기준과 페이지별 키워드 배치안.</p>
-      </article>
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">04</p>
-        <h3>AI 인용 아티클</h3>
-        <p>AI가 근거로 삼기 쉬운 형태로 쓴 영문 아티클과 발행 내역.</p>
-      </article>
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">05</p>
-        <h3>키워드 분석표 · 배치안</h3>
-        <p>검색량과 구매 의도를 함께 본 키워드 목록과, 어느 페이지에 어떤 키워드를 배치할지 정리한 표.</p>
-      </article>
-      <article class="reveal">
-        <p class="hl__num" aria-hidden="true">06</p>
-        <h3>월간 운영 리포트</h3>
-        <p>검색 노출 변화 · 유입과 문의 · AI 인용 현황 · 다음 달 액션 제안.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-
-<section class="svc svc--tint" aria-labelledby="diff-heading">
-  <div class="container">
-    <div class="split split--half">
-      <div class="split__text">
-        <p class="label reveal">Why Glofind</p>
-        <h2 class="t-h2 m-split" id="diff-heading">키워드 목록이 아니라<br>정밀 진단에서<br>시작합니다</h2>
-        <p class="split__body reveal">순위를 인위적으로 보장하는 작업이 아닙니다. 검색엔진과 AI가 정확히 읽을 수 있는 구조를 만드는 일이라, 진단으로 열고 데이터로 닫습니다.</p>
-      </div>
-      <div class="defs reveal">
-        <div class="def"><b>진단으로 시작</b><p>키워드 목록부터 받지 않습니다. 기술 · 온페이지 · 콘텐츠 · 권위 · AI 가시성 다섯 축을 먼저 점검해 어디서 막히는지 찾습니다.</p></div>
-        <div class="def"><b>검색량 + 구매 의도</b><p>조회수만 보고 고르면 문의로 이어지지 않는 키워드가 섞입니다. 검색 의도와 경쟁도까지 보고 페이지별로 배치합니다.</p></div>
-        <div class="def"><b>반영 여부를 소스로 검증</b><p>'넣었다'가 아니라 '반영된다'를 라이브 HTML에서 페이지 단위로 확인합니다.</p></div>
-        <div class="def"><b>측정으로 마무리</b><p>GA4 · Search Console · AI 가시성 세 축으로 무엇이 늘었고 어디서 새는지 확인해 다음 달 작업을 정합니다.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="faq" id="faq" aria-labelledby="faq-heading" data-spot>
-  <div class="container">
-    <div class="faq__grid">
-
-      <div class="faq__intro">
-        <p class="label reveal">FAQ</p>
-        <h2 class="t-h2 m-split" id="faq-heading">자주 묻는 질문</h2>
-        <p class="t-lead reveal">검색 · AI 최적화 서비스에 대해 자주 묻는 질문을 모았습니다.</p>
-      </div>
-
-      <div class="faq__list" data-accordion>
-
-        <div class="faq__item reveal" data-spot-item>
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">SEO와 GEO·AEO는 어떻게 다른가요?
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
-          </button>
-          <div class="faq__a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>SEO는 Google·Bing 등 검색엔진에서 링크 형태로 노출되는 것을 목표로 합니다. GEO(Generative Engine Optimization)는 ChatGPT·Perplexity 같은 AI가 질문에 답변할 때 브랜드를 인용하도록 최적화합니다. AEO(Answer Engine Optimization)는 Google Featured Snippet처럼 검색 결과 상단에 직접 답변으로 노출되는 것을 목표로 합니다. 세 가지 채널에서 동시에 노출되려면 통합 전략이 필요합니다.</p></div></div>
-        </div>
-
-        <div class="faq__item reveal" data-spot-item>
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">GEO 최적화 결과가 나타나는 데 얼마나 걸리나요?
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
-          </button>
-          <div class="faq__a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>SEO는 통상 3~6개월, GEO는 콘텐츠 퀄리티와 오프사이트 신뢰 신호에 따라 1~3개월 내 변화가 관찰됩니다. AI 검색은 아직 알고리즘이 유동적이므로 지속적인 모니터링과 최적화가 필요합니다. 빠른 성과를 위해서는 SEO와 GEO를 병행하는 통합 전략을 권장합니다.</p></div></div>
-        </div>
-
-        <div class="faq__item reveal" data-spot-item>
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">영문 SEO와 한국어 SEO를 모두 진행하나요?
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
-          </button>
-          <div class="faq__a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Glofind는 글로벌 B2B 타겟 기업이므로 주력은 영문 SEO입니다. 필요 시 다국어(일본어·베트남어·독일어 등) SEO도 현지 파트너와 협력해 진행합니다. 한국어 SEO는 기본 설정 수준만 포함하며, 한국 내 SEO 전문 에이전시와의 협력을 권장합니다.</p></div></div>
-        </div>
-
-        <div class="faq__item reveal" data-spot-item>
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">llms.txt가 무엇이고 왜 필요한가요?
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
-          </button>
-          <div class="faq__a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>llms.txt는 웹사이트 루트에 배치하는 파일로, AI 크롤러에게 브랜드의 핵심 정보·제품·서비스를 구조화된 형태로 전달합니다. robots.txt가 검색엔진 크롤러를 안내하듯, llms.txt는 AI 학습 크롤러에게 브랜드를 정확히 이해시키는 역할을 합니다. GEO 최적화의 핵심 기반 요소입니다.</p></div></div>
-        </div>
-
-        <div class="faq__item reveal" data-spot-item>
-          <button class="faq__q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">이미 다른 SEO 에이전시를 사용 중인데 함께 진행 가능한가요?
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 8 10 13 15 8"/></svg>
-          </button>
-          <div class="faq__a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>가능합니다. 기존 에이전시가 온페이지 SEO를 담당하는 경우 Glofind는 GEO·AEO·영문 콘텐츠에 집중하는 방식으로 역할을 분담할 수 있습니다. 초기 상담 시 현재 SEO 현황과 기존 에이전시 역할을 공유해 주시면 최적의 협업 방식을 제안드립니다.</p></div></div>
-        </div>
-
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<section class="cta is-dark" aria-labelledby="cta-heading">
-  <div class="container">
-    <div class="cta__grid">
-      <div>
-        <h2 class="t-h2 m-split" id="cta-heading">검색엔진과 AI, 두 채널 모두에서 발견됩니다.</h2>
-        <p class="reveal">30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
-      </div>
-      <div class="cta__actions reveal-right">
-        <a href="/#contact" class="btn btn--solid">전략 세션 신청 →</a>
-      </div>
-    </div>
-  </div>
-</section>
+  <section class="cs top top--half" aria-labelledby="t">
+    <h1 id="t">검색 · AI 최적화<span>SEO + GEO + AEO</span></h1>
+    <div class="top__side"><p>Google에서 검색되고, ChatGPT⁠·​Perplexity 같은 AI의 답변에도 우리 브랜드가 인용되게 만듭니다. 검색과 AI, 두 곳 모두에서 발견되는 구조를 설계합니다.</p><div class="top__go"><a class="btn" href="/contact/">전략 세션 신청</a><a class="more" href="/cases/foodwaste/">성공사례 보기</a></div></div>
+    <div class="serve__view svc__view view--seo-geo-aeo"><div class="srp" role="group" aria-label="구글 AI 개요가 고객사 글을 출처로 인용한 화면"><p class="srp__q"><span>방습제와 습도지시카드를 함께 넣는 이유는?</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/></svg></p><div class="srp__b"><div class="srp__a"><b>AI 개요</b><p>방습제는 포장 내부의 수분을 직접 흡수해 낮추고, 습도지시카드(HIC)는 그 결과 <mark>내부 습도가 안전 수준으로 유지되는지 시각적으로 확인하기 위해</mark> 함께 넣습니다. <cite>(주)아이비전 +1</cite></p><strong>함께 넣는 핵심 이유</strong><ul><li>제습 효과 검증: 방습제가 제대로 작동하는지, 포장 밀봉에 틈이 없는지 확인 <cite>(주)아이비전 +1</cite></li><li>방습제 교체 시점 판단: 카드의 변색 점(예: 10%, 30%, 60%)으로 수분 포화 상태 파악</li></ul></div><div class="srp__s"><span>(주)아이비전</span><b>방습제와 습도지시카드를 함께 쓰는 이유</b></div></div></div></div>
+    <dl class="top__stat"><div><dt>SEO</dt><dd>검색엔진 최적화 <br>Google · Naver 검색 결과에 노출</dd></div><div><dt>GEO</dt><dd>생성형 검색 최적화 <br>ChatGPT · Perplexity · Gemini 답변에 인용</dd></div><div><dt>AEO</dt><dd>답변형 검색 최적화 <br>Google AI Overview · 피처드 스니펫에 채택</dd></div></dl>
+  </section>
+  <section class="cs sub duo" aria-labelledby="s20">
+    <div class="sub__head"><p class="tag">무엇이 다른가요</p><h2 id="s20" class="one one">검색 노출과 <br>AI 인용은 <br>다른 일입니다</h2></div>
+    <div class="duo__txt"><p>예전에는 Google 검색 결과에 나오면 충분했습니다. 지금은 바이어가 결과 목록을 열기 전에 AI가 요약한 답을 먼저 읽습니다. 그 답 안에 우리 브랜드가 없으면, 검색 순위가 높아도 선택받지 못합니다.</p><p>SEO는 노출을, GEO는 인용을, AEO는 채택을 만듭니다. 같은 콘텐츠 한 편이 검색 결과 · AI 답변 · 상단 요약 세 곳에서 동시에 쓰이도록 하나의 구조로 설계합니다.</p></div><div class="duo__list"><ol class="rowz rowz--k"><li><i>SEO</i><div><h3>검색 결과 노출</h3><p>Google · Naver 검색 결과에 잡히는 기반을 만듭니다. 키워드 · 메타 · 사이트 구조를 정리합니다.</p></div></li><li><i>GEO</i><div><h3>AI 답변 인용</h3><p>ChatGPT · Perplexity · Gemini가 답할 때 우리 브랜드를 근거로 쓰도록 정보를 정리합니다.</p></div></li><li><i>AEO</i><div><h3>질문의 답으로 채택</h3><p>Google 상단 요약(AI Overview · 스니펫)⁠에 우리 문장이 그대로 올라가도록 콘텐츠를 구조화합니다.</p></div></li></ol></div>
+  </section>
+  <section class="cs sub asksec" aria-labelledby="qs">
+    <div class="sub__head"><h2 id="qs" class="one one">바이어는 <br>이렇게 검색합니다</h2><p>같은 제품이라도 묻는 방식마다 열려야 할 페이지가 다릅니다. 검색어는 실제 고객사 조사에 쓴 것입니다.</p></div>
+    <ul class="qbox"><li class="rise"><h3>제품명으로 찾을 때</h3><p class="qbox__q">Digital Die Cutting Machine</p><div class="qbox__a"><span>먼저 보여야 할 곳</span><strong>제품 페이지</strong></div><p>제품마다 주소를 따로 만들고 규격과 용도를 글로 적습니다.</p></li><li class="rise"><h3>궁금한 것을 물을 때</h3><p class="qbox__q">방습제와 습도지시카드를 함께 넣는 이유는?</p><div class="qbox__a"><span>먼저 보여야 할 곳</span><strong>정보 글</strong></div><p>질문 바로 아래에 답을 먼저 쓰고 근거를 이어서 적습니다.</p></li><li class="rise"><h3>업체를 찾을 때</h3><p class="qbox__q">습도지시카드 맞춤 제작 가능한 업체 알려줘</p><div class="qbox__a"><span>먼저 보여야 할 곳</span><strong>회사 소개와 실적</strong></div><p>할 수 있는 일과 납품 실적, 인증을 확인하기 쉽게 정리합니다.</p></li></ul>
+  </section>
+  <section class="cs sub optsec" aria-labelledby="s21">
+    <div class="sub__head"><h2 id="s21" class="one">검색에 잡히고, AI에 인용되고, <br>답으로 채택되기까지</h2><p>이름은 비슷하지만 나타나는 화면이 다릅니다. 각각 어디에 나오는지, 우리가 무엇을 하는지, 성과는 무엇으로 확인하는지를 정리했습니다.</p></div>
+    <div class="optz"><article class="rise"><p class="opt__k">SEO<span>Search Engine Optimization</span></p><h3 class="one one">구글에서 검색하면 <br>우리 회사가 나오나요?</h3><p class="opt__d">검색 결과 상단에 오르도록 사이트의 기술과 콘텐츠를 정리하는 일입니다.</p><figure><div class="mk"><p class="mk__q">제품명 + 국가</p><i></i><p class="mk__us">우리 회사</p><i></i><i></i></div><figcaption>검색 결과 상단에 우리 페이지가 오르게</figcaption></figure><div class="opt__w"><p class="tag">우리가 하는 일</p><ul><li><strong>키워드 · 메타 설계</strong><span>페이지별 title · description을 설계해 적용</span></li><li><strong>기술 SEO</strong><span>robots · sitemap · canonical · 속도 · 모바일 대응</span></li><li><strong>내부 링크 구조</strong><span>주제 클러스터 기준으로 페이지 간 연결 정리</span></li><li><strong>색인 요청 · 확인</strong><span>Google · Naver · Bing 색인 요청 후 반영 여부 확인</span></li></ul></div><p class="opt__c"><span class="tag">이렇게 확인합니다</span>색인율 · 노출수 · CTR · 평균 순위</p></article><article class="rise"><p class="opt__k">GEO<span>Generative Engine Optimization</span></p><h3>ChatGPT에 물어보면 <br>우리 회사를 말해주나요?</h3><p class="opt__d">AI가 답변을 만들 때 우리 회사를 출처로 가져다 쓰게 만드는 일입니다.</p><figure><div class="mk"><p class="mk__q">이 제품, 믿을 만한 한국 제조사 있어?</p><i></i><i></i><p class="mk__us">우리 회사</p></div><figcaption>AI가 답할 때 우리 회사를 근거로 쓰게</figcaption></figure><div class="opt__w"><p class="tag">우리가 하는 일</p><ul><li><strong>llms.txt 설계</strong><span>AI 크롤러에 핵심 페이지와 인용 방향을 안내하는 파일</span></li><li><strong>엔티티 구조화</strong><span>회사 · 제품 · 카테고리를 AI가 식별하는 형태로 정리</span></li><li><strong>정보 일관성</strong><span>사이트 · 채널 · 외부 매체의 회사 정보 표기 통일</span></li><li><strong>신뢰도 콘텐츠</strong><span>사양 · 인증 · 적용 사례 등 출처로 쓰일 근거 자료 확보</span></li></ul></div><p class="opt__c"><span class="tag">이렇게 확인합니다</span>브랜드 언급 · 출처 포함 여부</p></article><article class="rise"><p class="opt__k">AEO<span>Answer Engine Optimization</span></p><h3>고객이 묻는 질문에 <br>우리 페이지가 답으로 뜨나요?</h3><p class="opt__d">질문 한 줄에 바로 답이 되는 형태로 페이지를 쓰는 일입니다.</p><figure><div class="mk"><p class="mk__q">Q. 이 장비는 어떤 인증이 필요한가요?</p><p class="mk__us">우리 페이지</p><i></i><i></i></div><figcaption>질문 바로 아래 답으로 우리 페이지가 채택되게</figcaption></figure><div class="opt__w"><p class="tag">우리가 하는 일</p><ul><li><strong>질문형 제목</strong><span>고객이 실제로 묻는 문장을 그대로 제목에</span></li><li><strong>즉답 도입부</strong><span>결론 2~3문장을 글 앞에 먼저 제시</span></li><li><strong>구조화 본문</strong><span>소제목 · 표 · 목록으로 근거를 나눠 배치</span></li><li><strong>FAQ · 다음 행동</strong><span>질문–답변 쌍과 문의로 이어지는 연결</span></li></ul></div><p class="opt__c"><span class="tag">이렇게 확인합니다</span>스니펫 채택 · 답변 적합도</p></article></div>
+  </section>
+  <section class="cs sub colsec deep tone" aria-labelledby="s22">
+    <div class="sub__head"><h2 id="s22" class="one one">진단에서 리포트까지 <br>5단계로 진행합니다</h2><p>각 단계가 끝날 때마다 확인할 수 있는 문서가 남습니다.</p></div>
+    <ol class="colz colz--5 colz--n"><li class="rise"><h3>현재 상태 진단</h3><p>지금 우리 사이트가 검색에서 얼마나 보이는지, AI 답변에 나오는지 먼저 확인합니다.</p></li><li class="rise"><h3>기술 기반 세팅</h3><p>검색엔진과 AI가 사이트를 정확히 읽을 수 있도록 기본 설정(사이트맵 · 구조화 데이터 · llms.txt)⁠을 정비합니다.</p></li><li class="rise"><h3>콘텐츠 구조 설계</h3><p>바이어가 실제로 묻는 질문을 제목으로 삼고, 답을 먼저 쓰는 방식으로 페이지를 다시 짭니다.</p></li><li class="rise"><h3>발행 · 신뢰 확보</h3><p>AI가 인용하기 좋은 아티클을 만들고, 외부 매체⁠·​리뷰에서의 언급을 쌓아 신뢰 신호를 만듭니다.</p></li><li class="rise"><h3>월간 모니터링</h3><p>검색 순위와 AI 인용 여부, 유입과 문의를 매월 측정해 다음 달 할 일을 정합니다.</p></li></ol>
+  </section>
+  <section class="cs sub rep" aria-labelledby="rep">
+    <div class="sub__head"><h2 id="rep" class="one one">실제 작업보고서에 <br>남긴 기록</h2><p>인쇄 장비 제조사 VALLOY의 검색 · AI 최적화 작업완료 보고서에서 옮겼습니다.</p></div>
+    <dl class="rep__n"><div class="rise"><dt>국문⁠·​영문으로 발행한 글</dt><dd>20<i>편</i></dd></div><div class="rise"><dt>구글 색인이 확인된 글</dt><dd>18<i>/20</i></dd></div><div class="rise"><dt>구글 AI 개요에 나온 검색어</dt><dd>9<i>/12</i></dd></div><div class="rise"><dt>ChatGPT가 업체로 소개한 질문</dt><dd>4<i>/4</i></dd></div></dl>
+    <div class="rep__g"><figure class="rise"><div class="rp rp--ai-measure"><div class="tb2"><table class="tb "><caption>구글 AI 개요 측정 1~6번</caption><thead><tr><th scope="col">검색어</th><th scope="col">AI 답변</th><th scope="col">비고</th></tr></thead><tbody><tr><th scope="row">디지털 커팅기 고르는 법</th><td data-h="AI 답변"><span class="mk2 mk2--a">첫 문장 출처</span></td><td data-h="비고">02편</td></tr><tr><th scope="row">디지털 커팅기 정밀도</th><td data-h="AI 답변"><span class="mk2 mk2--b">인스타그램 출처</span></td><td data-h="비고">02편 자연검색</td></tr><tr><th scope="row">스티커 커팅기 자동화</th><td data-h="AI 답변"><span class="mk2 mk2--a">첫 문장 출처</span><small>본문 언급</small></td><td data-h="비고">03편</td></tr><tr><th scope="row">소량 굿즈 제작 장비</th><td data-h="AI 답변"><span class="mk2 mk2--a">첫 문장 출처</span><small>본문 언급</small></td><td data-h="비고">04편 · 검색 1위</td></tr><tr><th scope="row">반칼 완칼 차이</th><td data-h="AI 답변"><span class="mk2 mk2--b">블로그 출처</span></td><td data-h="비고"></td></tr><tr><th scope="row">라벨 후가공 장비</th><td data-h="AI 답변"><span class="mk2 mk2--b">블로그 출처</span><small>본문 언급</small></td><td data-h="비고">06편 자연검색</td></tr></tbody></table><table class="tb "><caption>구글 AI 개요 측정 7~12번</caption><thead><tr><th scope="col">검색어</th><th scope="col">AI 답변</th><th scope="col">비고</th></tr></thead><tbody><tr><th scope="row">레이저 커팅 나이프 커팅 차이</th><td data-h="AI 답변"><span class="mk2 mk2--c">없음</span></td><td data-h="비고"></td></tr><tr><th scope="row">롤 라벨 커팅기 헤드 수</th><td data-h="AI 답변"><span class="mk2 mk2--b">블로그 출처</span><small>본문 언급</small></td><td data-h="비고">08편 자연검색</td></tr><tr><th scope="row">디지털 엠벨리시먼트란</th><td data-h="AI 답변"><span class="mk2 mk2--a">첫 문장 출처</span></td><td data-h="비고">09편 · 검색 1위</td></tr><tr><th scope="row">소량 프리미엄 라벨 박 효과</th><td data-h="AI 답변"><span class="mk2 mk2--c">없음</span></td><td data-h="비고">10 · 09편 자연검색</td></tr><tr><th scope="row">디지털 커팅기 업체 추천</th><td data-h="AI 답변"><span class="mk2 mk2--c">없음</span></td><td data-h="비고"></td></tr><tr><th scope="row">롤 라벨 커팅기 제조사 추천</th><td data-h="AI 답변"><span class="mk2 mk2--a">첫 번째 소개</span></td><td data-h="비고">08편 출처</td></tr></tbody></table></div></div><figcaption><b>AI 답변에 나왔는지 검색어마다 기록합니다</b>첫 문장 출처인지, 블로그로 나왔는지, 나오지 않았는지까지 나눠 적습니다.</figcaption></figure><figure class="rise"><div class="rp rp--meta-applied"><div class="snip"><p class="snip__u">acrkorea.com</p><p class="snip__t" lang="en">Specialty Coffee Roaster in Seoul | ACR, Alegria Coffee Roasters</p><p lang="en">ACR, Alegria Coffee Roasters has roasted specialty coffee in Seoul since 2011. Signature blends, single origins sourced every year, and coffee bars in Seoul and Kuwait.</p></div><pre class="code" tabindex="0" aria-label="적용한 소스"><code>&lt;title&gt;Specialty Coffee Roaster in Seoul | ACR…&lt;/title&gt;
+&lt;meta name="description" content="ACR, Alegria…"&gt;
+&lt;link rel="canonical" href="https://acrkorea.com/"&gt;
+&lt;meta property="og:title" content="Specialty…"&gt;</code></pre></div><figcaption><b>페이지마다 제목과 설명을 넣고 소스로 확인합니다</b>커피 브랜드 ACR 영문 사이트 12페이지 적용 보고서</figcaption></figure><figure class="rise"><div class="rp rp--ai-vendor"><table class="tb "><caption>업체 추천 질문 결과</caption><thead><tr><th scope="col">질문</th><th scope="col">ChatGPT</th><th scope="col">Perplexity</th></tr></thead><tbody><tr><th scope="row">국내 롤 라벨 커팅기 제조사 추천해줘</th><td data-h="ChatGPT"><span class="mk2 mk2--a">첫 번째 추천</span><small>모델 5종 소개</small></td><td data-h="Perplexity"><span class="mk2 mk2--a">첫 번째 소개</span></td></tr><tr><th scope="row">낱장 자동급지 되는 스티커 커팅기 업체 추천해줘</th><td data-h="ChatGPT"><span class="mk2 mk2--a">첫 번째 추천</span><small>FX 소개</small></td><td data-h="Perplexity"><span class="mk2 mk2--b">업체 표 2번째</span><small>유튜브 출처</small></td></tr><tr><th scope="row">디지털 엠벨리시먼트 장비 국내 업체 알려줘</th><td data-h="ChatGPT"><span class="mk2 mk2--a">첫 번째 소개</span><small>엠벨리오 익스프레스</small></td><td data-h="Perplexity"><span class="mk2 mk2--a">첫 번째 소개</span></td></tr><tr><th scope="row"><span lang="en">Recommend digital label finishing machine manufacturers</span></th><td data-h="ChatGPT"><span class="mk2 mk2--a">업체 표 첫 번째</span></td><td data-h="Perplexity"><span class="mk2 mk2--c">없음</span></td></tr></tbody></table></div><figcaption><b>업체를 추천해 달라고 직접 물어봅니다</b>ChatGPT와 Perplexity에 같은 질문을 넣어 순서와 출처를 적습니다.</figcaption></figure><figure class="rise"><div class="rp rp--articles"><ol class="arts"><li><b>디지털 커팅기 선택 전 확인해야 할 8가지</b><span lang="en">Digital Die Cutter Buying Guide: 8 Things to Check Before You Buy</span></li><li><b>디지털 커팅기 정밀도는 무엇이 결정할까?</b><span lang="en">What Determines Cutting Accuracy in a Digital Die Cutter?</span></li><li><b>디지털 커팅기 자동화, 어디까지 가능할까?</b><span lang="en">How Automated Can a Sticker Cutting Machine Be?</span></li><li><b>소량 굿즈 제작, 어떤 장비가 필요할까?</b><span lang="en">Which Sticker Making Machine Fits a Small Business?</span></li><li><b>반칼 · 완칼 · 후지칼선 · 오시, 스티커 가공 용어 한 번에 정리</b><span lang="en">Kiss Cut vs Full Cut vs Backscore: Sticker Finishing Terms Explained</span></li><li><b>라벨 후가공, 한 대로 끝낼 수 있을까?</b><span lang="en">Can One Machine Handle All Label Finishing?</span></li></ol></div><figcaption><b>바이어가 묻는 질문으로 글을 발행합니다</b>인쇄 장비 제조사 VALLOY, 국문 10편과 영문 10편</figcaption></figure><figure class="rise"><div class="rp rp--indexed"><table class="tb "><caption>글 10편의 색인 상태</caption><thead><tr><th scope="col">글</th><th scope="col">국문</th><th scope="col">영문</th></tr></thead><tbody><tr><th scope="row">디지털 커팅기 선택 전 확인해야 할 8가지</th><td data-h="국문"><span class="mk2 mk2--c">색인 대기</span></td><td data-h="영문"><span class="mk2 mk2--c">색인 대기</span></td></tr><tr><th scope="row">디지털 커팅기 정밀도</th><td data-h="국문"><span class="mk2 mk2--a">색인 완료</span></td><td data-h="영문"><span class="mk2 mk2--a">색인 완료</span></td></tr><tr><th scope="row">디지털 커팅기 자동화</th><td data-h="국문"><span class="mk2 mk2--a">색인 완료</span></td><td data-h="영문"><span class="mk2 mk2--a">색인 완료</span></td></tr><tr><th scope="row">소량 굿즈 제작</th><td data-h="국문"><span class="mk2 mk2--a">색인 완료</span></td><td data-h="영문"><span class="mk2 mk2--a">색인 완료</span></td></tr><tr><th scope="row">반칼 · 완칼 · 후지칼선 · 오시</th><td data-h="국문"><span class="mk2 mk2--a">색인 완료</span></td><td data-h="영문"><span class="mk2 mk2--a">색인 완료</span></td></tr><tr><th scope="row">라벨 후가공</th><td data-h="국문"><span class="mk2 mk2--a">색인 완료</span></td><td data-h="영문"><span class="mk2 mk2--a">색인 완료</span></td></tr><tr><th scope="row">레이저 커팅과 나이프 커팅</th><td data-h="국문"><span class="mk2 mk2--a">색인 완료</span></td><td data-h="영문"><span class="mk2 mk2--a">색인 완료</span></td></tr><tr><th scope="row">디지털 롤 라벨 커팅기</th><td data-h="국문"><span class="mk2 mk2--a">색인 완료</span></td><td data-h="영문"><span class="mk2 mk2--a">색인 완료</span></td></tr><tr><th scope="row">디지털 엠벨리시먼트란</th><td data-h="국문"><span class="mk2 mk2--a">색인 완료</span></td><td data-h="영문"><span class="mk2 mk2--a">색인 완료</span></td></tr><tr><th scope="row">소량 프리미엄 라벨에 엠벨리시먼트</th><td data-h="국문"><span class="mk2 mk2--a">색인 완료</span></td><td data-h="영문"><span class="mk2 mk2--a">색인 완료</span></td></tr></tbody></table></div><figcaption><b>구글에 등록됐는지 한 편씩 확인합니다</b>빠진 글은 서치콘솔에서 다시 요청하고 결과를 남깁니다.</figcaption></figure></div>
+    <p class="note">2026년 12월 16일 측정. AI 답변은 질문할 때마다 달라질 수 있습니다.</p>
+  </section>
+  <section class="cs sub docsec" aria-labelledby="s23">
+    <div class="sub__head"><h2 id="s23">받게 되는 것</h2></div>
+    <div class="docb"><div class="v v--tb "><table class="tb "><caption>홈페이지 점검표 일부</caption><thead><tr><th scope="col">점검 항목</th><th scope="col">중요도</th><th scope="col">상태</th></tr></thead><tbody><tr><th scope="row">Sitemap.xml</th><td data-h="중요도">상</td><td data-h="상태"><span class="mk2 mk2--a">좋음</span></td></tr><tr><th scope="row">페이지별 Title</th><td data-h="중요도">상</td><td data-h="상태"><span class="mk2 mk2--a">좋음</span></td></tr><tr><th scope="row">301/302 Redirect · Canonical</th><td data-h="중요도">상</td><td data-h="상태"><span class="mk2 mk2--b">보통</span></td></tr><tr><th scope="row">제품 세부 페이지 텍스트</th><td data-h="중요도">중</td><td data-h="상태"><span class="mk2 mk2--b">보통</span></td></tr><tr><th scope="row">이미지 alt</th><td data-h="중요도">중</td><td data-h="상태"><span class="mk2 mk2--c">나쁨</span></td></tr><tr><th scope="row">모바일 속도</th><td data-h="중요도">중</td><td data-h="상태"><span class="mk2 mk2--c">나쁨</span></td></tr></tbody></table></div><div class="v v--tb "><table class="tb "><caption>질문과 답하는 글을 짝지은 표 일부</caption><thead><tr><th scope="col">측정 질문</th><th scope="col">답하는 글</th></tr></thead><tbody><tr><th scope="row">습도지시카드란 무엇이고 어떻게 읽나요?</th><td data-h="답하는 글">HIC란 무엇인가</td></tr><tr><th scope="row">방습제와 습도지시카드를 함께 넣는 이유는?</th><td data-h="답하는 글">방습제와 HIC는 왜 항상 같이 들어갈까</td></tr><tr><th scope="row">감열라벨과 열전사라벨 차이는?</th><td data-h="답하는 글">산업용 바코드 라벨</td></tr><tr><th scope="row">습도지시카드 맞춤 제작 가능한 업체 알려줘</th><td data-h="답하는 글">습도지시카드 맞춤 제작 가이드</td></tr></tbody></table></div><div class="v v--tb "><table class="tb "><caption>AI 노출 측정표 일부</caption><thead><tr><th scope="col">검색어</th><th scope="col">결과</th></tr></thead><tbody><tr><th scope="row">습도지시카드란?</th><td data-h="결과"><span class="mk2 mk2--a">첫 문장 출처</span></td></tr><tr><th scope="row">방습제와 습도지시카드를 함께 넣는 이유는?</th><td data-h="결과"><span class="mk2 mk2--a">첫 문장 출처</span></td></tr><tr><th scope="row">반도체 팝콘 현상이 생기는 이유는?</th><td data-h="결과"><span class="mk2 mk2--a">첫 문장 출처</span></td></tr><tr><th scope="row">습도지시카드 사용법</th><td data-h="결과"><span class="mk2 mk2--b">본문 출처</span></td></tr><tr><th scope="row">국내 습도지시카드 제조업체 추천</th><td data-h="결과"><span class="mk2 mk2--b">언급</span></td></tr><tr><th scope="row">산업용 바코드 라벨 (Gemini)</th><td data-h="결과"><span class="mk2 mk2--c">없음</span></td></tr></tbody></table></div></div><dl class="docs docs--2"><div class="rise"><dt>진단 리포트</dt><dd><p>검색 노출 · 기술 상태 · 콘텐츠 · AI 인용 여부를 지표로 정리한 현재 상태 보고서.</p></dd></div><div class="rise"><dt>기술 세팅 완료 문서</dt><dd><p>사이트맵 · robots · 구조화 데이터 · llms.txt 등 적용 내역과 반영 확인 결과.</p></dd></div><div class="rise"><dt>콘텐츠 구조 가이드</dt><dd><p>질문형 제목 · 즉답 · FAQ 구조로 페이지를 쓰는 기준과 페이지별 키워드 배치안.</p></dd></div><div class="rise"><dt>AI 인용 아티클</dt><dd><p>AI가 근거로 삼기 쉬운 형태로 쓴 영문 아티클과 발행 내역.</p></dd></div><div class="rise"><dt>키워드 분석표 · 배치안</dt><dd><p>검색량과 구매 의도를 함께 본 키워드 목록과, 어느 페이지에 어떤 키워드를 배치할지 정리한 표.</p></dd></div><div class="rise"><dt>월간 운영 리포트</dt><dd><p>검색 노출 변화 · 유입과 문의 · AI 인용 현황 · 다음 달 액션 제안.</p></dd></div></dl>
+  </section>
+  <section class="cs sub duo" aria-labelledby="s24">
+    <div class="sub__head"><h2 id="s24" class="one">키워드 목록이 아니라 <br>정밀 진단에서 <br>시작합니다</h2></div>
+    <div class="duo__txt"><p>순위를 인위적으로 보장하는 작업이 아닙니다. 검색엔진과 AI가 정확히 읽을 수 있는 구조를 만드는 일이라, 진단으로 열고 데이터로 닫습니다.</p></div><div class="duo__list"><ol class="rowz"><li><div><h3>진단으로 시작</h3><p>키워드 목록부터 받지 않습니다. 기술 · 온페이지 · 콘텐츠 · 권위 · AI 가시성 다섯 축을 먼저 점검해 어디서 막히는지 찾습니다.</p></div></li><li><div><h3>검색량 + 구매 의도</h3><p>조회수만 보고 고르면 문의로 이어지지 않는 키워드가 섞입니다. 검색 의도와 경쟁도까지 보고 페이지별로 배치합니다.</p></div></li><li><div><h3>반영 여부를 소스로 검증</h3><p>'넣었다'가 아니라 '반영된다'를 라이브 HTML에서 페이지 단위로 확인합니다.</p></div></li><li><div><h3>측정으로 마무리</h3><p>GA4 · Search Console · AI 가시성 세 축으로 무엇이 늘었고 어디서 새는지 확인해 다음 달 작업을 정합니다.</p></div></li></ol></div>
+    <div class="band"><table class="sheet sheet--ask"><caption>아이비전 측정표 일부. 2026년 11월 20일 기준이며, AI 답변은 검색할 때마다 달라질 수 있습니다.</caption><thead><tr><th scope="col">구글에 검색한 말</th><th scope="col">AI 개요에서 아이비전</th></tr></thead><tbody><tr class=on><th scope="row">습도지시카드란?</th><td>첫 문장 출처</td></tr><tr class=on><th scope="row">방습제와 습도지시카드를 함께 넣는 이유는?</th><td>첫 문장 출처</td></tr><tr class=on><th scope="row">반도체 팝콘 현상이 생기는 이유는?</th><td>첫 문장 출처</td></tr><tr class=on><th scope="row">습도지시카드 고르는 방법은?</th><td>첫 문장 출처</td></tr><tr class=on><th scope="row">냉동 창고에서 라벨이 떨어지는 이유는?</th><td>첫 문장 출처</td></tr><tr><th scope="row">습도지시카드 사용법</th><td>본문 출처</td></tr></tbody></table></div>
+  </section>
+  <section class="cs sub faqz" aria-labelledby="s25">
+    <div class="sub__head"><h2 id="s25">자주 묻는 질문</h2><p>검색 · AI 최적화 서비스에 대해 자주 묻는 질문을 모았습니다.</p></div>
+    <div class="faqz__l"><details name="faq" open><summary>SEO와 GEO⁠·​AEO는 어떻게 다른가요?</summary><p>SEO는 Google⁠·​Bing 등 검색엔진에서 링크 형태로 노출되는 것을 목표로 합니다. GEO(Generative Engine Optimization)⁠는 ChatGPT⁠·​Perplexity 같은 AI가 질문에 답변할 때 브랜드를 인용하도록 최적화합니다. AEO(Answer Engine Optimization)⁠는 Google Featured Snippet처럼 검색 결과 상단에 직접 답변으로 노출되는 것을 목표로 합니다. 세 가지 채널에서 동시에 노출되려면 통합 전략이 필요합니다.</p></details><details name="faq"><summary>GEO 최적화 결과가 나타나는 데 얼마나 걸리나요?</summary><p>SEO는 통상 3~6개월, GEO는 콘텐츠 퀄리티와 오프사이트 신뢰 신호에 따라 1~3개월 내 변화가 관찰됩니다. AI 검색은 아직 알고리즘이 유동적이므로 지속적인 모니터링과 최적화가 필요합니다. 빠른 성과를 위해서는 SEO와 GEO를 병행하는 통합 전략을 권장합니다.</p></details><details name="faq"><summary>영문 SEO와 한국어 SEO를 모두 진행하나요?</summary><p>Glofind는 글로벌 B2B 타겟 기업이므로 주력은 영문 SEO입니다. 필요 시 다국어(일본어⁠·​베트남어⁠·​독일어 등) SEO도 현지 파트너와 협력해 진행합니다. 한국어 SEO는 기본 설정 수준만 포함하며, 한국 내 SEO 전문 에이전시와의 협력을 권장합니다.</p></details><details name="faq"><summary>llms.txt가 무엇이고 왜 필요한가요?</summary><p>llms.txt는 웹사이트 루트에 배치하는 파일로, AI 크롤러에게 브랜드의 핵심 정보⁠·​제품⁠·​서비스를 구조화된 형태로 전달합니다. robots.txt가 검색엔진 크롤러를 안내하듯, llms.txt는 AI 학습 크롤러에게 브랜드를 정확히 이해시키는 역할을 합니다. GEO 최적화의 핵심 기반 요소입니다.</p></details><details name="faq"><summary>이미 다른 SEO 에이전시를 사용 중인데 함께 진행 가능한가요?</summary><p>가능합니다. 기존 에이전시가 온페이지 SEO를 담당하는 경우 Glofind는 GEO⁠·​AEO⁠·​영문 콘텐츠에 집중하는 방식으로 역할을 분담할 수 있습니다. 초기 상담 시 현재 SEO 현황과 기존 에이전시 역할을 공유해 주시면 최적의 협업 방식을 제안드립니다.</p></details></div>
+  </section>
+  <section class="cs deep ask" aria-labelledby="ask-h">
+    <h2 id="ask-h">검색엔진과 AI, 두 채널 모두에서 발견됩니다.</h2>
+    <p>30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
+    <a class="btn" href="/contact/">전략 세션 신청</a>
+  </section>
 
 </main>
 <?php layout_foot($page); ?>

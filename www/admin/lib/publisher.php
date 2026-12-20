@@ -7,8 +7,13 @@ const PUB_STATIC_PAGES = [
     ['/', '1.0', 'weekly'], ['/about/', '0.8', 'monthly'], ['/cases/', '0.8', 'monthly'], ['/services/', '0.9', 'monthly'],
     ['/services/gtm/', '0.8', 'monthly'], ['/services/seo-geo-aeo/', '0.8', 'monthly'], ['/services/media/', '0.8', 'monthly'],
     ['/services/ads/', '0.8', 'monthly'], ['/services/influencer/', '0.8', 'monthly'],
+    ['/services/website/', '0.8', 'monthly'], ['/contact/', '0.7', 'yearly'], ['/cases/healthcare/', '0.7', 'monthly'], ['/cases/foodwaste/', '0.7', 'monthly'],
+    ['/cases/appliance/', '0.7', 'monthly'], ['/cases/robot/', '0.7', 'monthly'], ['/cases/vc/', '0.7', 'monthly'],
+    ['/cases/kbeauty/', '0.7', 'monthly'], ['/cases/ai-search/', '0.7', 'monthly'], ['/works/printing/', '0.6', 'monthly'],
+    ['/works/gas-sensor/', '0.6', 'monthly'], ['/works/compressed-air/', '0.6', 'monthly'], ['/works/auto-parts/', '0.6', 'monthly'],
+    ['/works/lifting/', '0.6', 'monthly'], ['/works/marine/', '0.6', 'monthly'],
 ];
-const PUB_STATIC_LASTMOD = '2026-09-14';
+const PUB_STATIC_LASTMOD = '2026-12-20';
 
 function pub_partial(string $name): string {
     return file_get_contents(__DIR__ . '/../templates/partials/' . $name . '.html');
@@ -37,19 +42,14 @@ function pub_prepare(array $r): array {
     return $r;
 }
 
-function pub_card(array $a, bool $media, string $htag = 'h3'): string {
-    $url = '/insights/' . $a['slug'] . '/';
-    $t = htmlspecialchars($a['title'], ENT_QUOTES, 'UTF-8');
-    $arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
-    $h = '  <article class="ins-card reveal" data-cat="' . htmlspecialchars($a['category'], ENT_QUOTES, 'UTF-8') . "\">\n";
-    if ($media) $h .= '    <a href="' . $url . '" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="' . htmlspecialchars($a['hero_image'], ENT_QUOTES, 'UTF-8') . '" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>' . "\n";
-    $h .= "    <div class=\"ins-card__body\">\n";
-    $h .= '      <p class="ins-meta"><span class="tag tag--cyan">' . htmlspecialchars($a['category'], ENT_QUOTES, 'UTF-8') . '</span><span class="tag"><time datetime="' . pub_date_iso($a['published_at']) . '">' . pub_date_kr($a['published_at']) . "</time></span></p>\n";
-    $h .= "      <$htag><a href=\"$url\">$t</a></$htag>\n";
-    $h .= '      <p class="ins-card__desc">' . htmlspecialchars($a['excerpt'], ENT_QUOTES, 'UTF-8') . "</p>\n";
-    $h .= '      <p class="ins-card__foot"><span>' . (int)$a['read_minutes'] . '분 읽기</span><a href="' . $url . '" class="arrow" aria-label="' . $t . ' 읽기">읽기 ' . $arrow . "</a></p>\n";
-    $h .= "    </div>\n  </article>\n";
-    return $h;
+/* 가운뎃점이 줄 맨 앞에 오지 않게 한다(화면에 보이는 글에만 쓴다) */
+function pub_dots(string $s): string { return preg_replace('/(?<=\S)·(?=\S)/u', "\u{2060}·\u{200B}", $s); }
+
+function pub_card(array $a): string {
+    $h = fn($s) => htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
+    return '    <li data-c="' . $h($a['category']) . '"><a href="/insights/' . $h($a['slug']) . '/"><img src="' . $h($a['hero_image']) . '" alt="" width="1600" height="900" loading="lazy" decoding="async"><div>'
+         . '<p class="tags">' . $h($a['category']) . '</p><h3>' . pub_dots($h($a['title'])) . '</h3><p>' . pub_dots($h($a['excerpt'])) . '</p>'
+         . '<p class="tags"><time datetime="' . pub_date_iso($a['published_at']) . '">' . pub_date_kr($a['published_at']) . '</time> · ' . (int)$a['read_minutes'] . "분 읽기</p></div></a></li>\n";
 }
 
 function pub_related(array $self, array $all, int $n = 3): array {
@@ -89,13 +89,26 @@ function pub_render_index(array $all, array $categories, string $mode = 'html'):
     return pub_output($PAGE, $MAIN, $mode, 1);
 }
 
-function pub_render_sitemap(array $all): string {
+/* $ov: SEO 관리의 페이지별 설정(seo_overrides) — sitemap 제외·noindex·우선순위·변경 빈도·수정일을 반영한다 */
+function pub_render_sitemap(array $all, array $ov = []): string {
     $x = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n";
-    foreach (PUB_STATIC_PAGES as [$p, $pr, $cf]) $x .= "  <url><loc>" . SITE_URL . $p . "</loc><lastmod>" . PUB_STATIC_LASTMOD . "</lastmod><changefreq>$cf</changefreq><priority>$pr</priority></url>\n";
+    $url = function (string $p, string $lastmod, string $cf, string $pr) use ($ov): string {
+        $o = $ov[$p] ?? [];
+        if (isset($o['sitemap']) && !$o['sitemap']) return '';
+        if (stripos((string)($o['robots'] ?? ''), 'noindex') !== false) return '';
+        if (!empty($o['updated_at']) && substr($o['updated_at'], 0, 10) > $lastmod) $lastmod = substr($o['updated_at'], 0, 10);
+        return "  <url><loc>" . SITE_URL . $p . "</loc><lastmod>$lastmod</lastmod><changefreq>" . ($o['changefreq'] ?? $cf) . "</changefreq><priority>" . ($o['priority'] ?? $pr) . "</priority></url>\n";
+    };
+    foreach (PUB_STATIC_PAGES as [$p, $pr, $cf]) $x .= $url($p, PUB_STATIC_LASTMOD, $cf, $pr);
     $latest = $all ? pub_date_iso(max(array_map(fn($a) => $a['updated_at'] ?: $a['published_at'], $all))) : PUB_STATIC_LASTMOD;
-    $x .= "  <url><loc>" . SITE_URL . "/insights/</loc><lastmod>$latest</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>\n";
+    $x .= $url('/insights/', $latest, 'weekly', '0.8');
     foreach ($all as $a) $x .= "  <url><loc>" . pub_url($a['slug']) . "</loc><lastmod>" . pub_date_iso($a['updated_at'] ?: $a['published_at']) . "</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>\n";
     return $x . "</urlset>\n";
+}
+
+function pub_seo_overrides(Database $db): array {
+    $o = json_decode((string)$db->setting('seo_overrides', '{}'), true);
+    return is_array($o) ? $o : [];
 }
 
 function pub_write(string $rel, string $content): string {
@@ -118,7 +131,7 @@ function publish_all(Database $db): array {
     foreach ($db->all('SELECT slug FROM insights WHERE is_published = 0') as $d) pub_unpublish_file($d['slug']);
     $written[] = pub_write('insights/index.php', pub_render_index($all, insight_categories($db), 'php'));
     pub_remove_legacy('insights');
-    $written[] = pub_write('sitemap.xml', pub_render_sitemap($all));
+    $written[] = pub_write('sitemap.xml', pub_render_sitemap($all, pub_seo_overrides($db)));
     return $written;
 }
 

@@ -4,7 +4,7 @@ require_admin_auth();
 $db = get_db();
 $notify = $db->setting('notify_email', ADMIN_EMAIL);
 $cats = implode("\n", insight_categories($db));
-$writable = ['insights/' => is_writable(SITE_ROOT . '/insights'), 'assets/uploads/' => is_writable(SITE_ROOT . '/assets/uploads'), 'sitemap.xml' => is_writable(SITE_ROOT . '/sitemap.xml')];
+$writable = ['insights/' => is_writable(SITE_ROOT . '/insights'), 'assets/uploads/' => is_writable(SITE_ROOT . '/assets/uploads'), 'sitemap.xml' => is_writable(SITE_ROOT . '/sitemap.xml'), 'robots.txt' => is_writable(SITE_ROOT . '/robots.txt'), 'inc/ (SEO 덮어쓰기)' => is_writable(SITE_ROOT . '/inc')];
 $pageTitle = '설정'; $activeMenu = 'settings'; $pageLead = '알림 메일, 카테고리 순서, 비밀번호.';
 ob_start();
 ?>

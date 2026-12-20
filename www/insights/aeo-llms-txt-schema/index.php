@@ -1,10 +1,6 @@
 <?php
 $page = array (
   'current' => 'insights',
-  'css_mid' => 
-  array (
-    0 => 'pages/insights.css',
-  ),
   'meta' => '  <title>AEO 실전 가이드 — 답변 엔진 최적화 어떻게 하나 | Glofind</title>
   <meta name="description" content="AEO(답변 엔진 최적화)는 검색 결과의 답변 영역과 AI 요약에 브랜드가 직접 실리게 만드는 작업입니다. 2026년 FAQ 리치 결과 종료 이후 무엇이 유효한지, 어떤 구조화 데이터를 남겨야 하는지 정리했습니다.">
   <meta name="keywords" content="AEO, 답변 엔진 최적화, 구조화 데이터, 스키마 마크업, llms.txt, FAQ 스키마, AI 개요 노출">
@@ -35,7 +31,7 @@ $page = array (
             "name": "글로파인드",
             "alternateName": "Glofind",
             "url": "https://glo-find.com/",
-            "logo": "https://glo-find.com/assets/images/logo-light.webp",
+            "logo": "https://glo-find.com/assets/images/logo.png",
             "email": "hetos@glo-find.com",
             "description": "B2B 기업의 해외 시장 진입과 성장을 설계하는 글로벌 마케팅 파트너.",
             "sameAs": [
@@ -65,7 +61,7 @@ $page = array (
                 {
                     "@type": "ListItem",
                     "position": 2,
-                    "name": "Insights",
+                    "name": "인사이트",
                     "item": "https://glo-find.com/insights/"
                 },
                 {
@@ -190,43 +186,16 @@ layout_head($page);
 <main id="main">
 <article>
 
-<section class="page-hero" aria-labelledby="page-h1">
-  <div class="container">
-    <nav class="page-hero__crumb" aria-label="breadcrumb">
-      <i aria-hidden="true"></i>
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/insights/">Insights</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">SEO · AI 검색</span>
-    </nav>
-    <div class="page-hero__grid">
-      <div>
-        <p class="label reveal">SEO · AI 검색</p>
-        <h1 class="t-display-2 m-split ins-title" id="page-h1">AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</h1>
-      </div>
-      <div>
-        <p class="ins-meta reveal"><span class="tag">글로파인드 전략팀</span><span class="tag"><time datetime="2026-08-11">2026. 08. 11</time></span><span class="tag">11분 읽기</span></p>
-        <p class="t-lead reveal">AEO는 검색 결과의 답변 영역과 AI 요약에 브랜드 콘텐츠가 직접 인용되게 만드는 최적화입니다. 핵심은 스키마를 많이 붙이는 것이 아니라, 질문에 곧바로 답하는 문단을 페이지마다 확보하는 일입니다.</p>
-      </div>
-    </div>
-  </div>
+<section class="cs top top--art" aria-labelledby="t">
+  <nav class="crumb" aria-label="현재 위치"><a href="/insights/">인사이트</a> · SEO · AI 검색</nav>
+  <h1 id="t">AEO 실전 가이드: 구조화 데이터와 답변형 콘텐츠로 &#039;답&#039;에 실리는 법</h1>
+  <div class="top__side"><p>AEO는 검색 결과의 답변 영역과 AI 요약에 브랜드 콘텐츠가 직접 인용되게 만드는 최적화입니다. 핵심은 스키마를 많이 붙이는 것이 아니라, 질문에 곧바로 답하는 문단을 페이지마다 확보하는 일입니다.</p><p class="tags">글로파인드 전략팀 · <time datetime="2026-08-11">2026. 08. 11</time> · 11분 읽기</p></div>
 </section>
 
-<div class="ins-hero">
-  <div class="container">
-    <figure class="ins-hero__fig reveal-media">
-      <img src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="여러 문서 중 하나가 답변으로 선택되는 과정을 상징하는 AEO 개념 이미지" width="1600" height="900" fetchpriority="high" decoding="async">
-    </figure>
-  </div>
-</div>
-
-<section class="legal" aria-label="본문">
-  <div class="container">
-    <div class="legal__grid">
-
-      <nav class="legal__toc reveal" aria-label="목차" id="toc">
-        <p class="ins-toc__t">목차</p>
+<section class="cs artc" aria-label="본문">
+  <img class="artc__img" src="/assets/images/insights/aeo-llms-txt-schema-hero.webp" alt="여러 문서 중 하나가 답변으로 선택되는 과정을 상징하는 AEO 개념 이미지" width="1600" height="900" fetchpriority="high" decoding="async">
+      <nav class="artc__toc" aria-label="목차" id="toc">
+        <b>목차</b>
         <a href="#summary">핵심 요약</a>
         <a href="#sec-1">AEO란 무엇이고 언제 필요한가요?</a>
         <a href="#sec-2">2026년에 무엇이 바뀌었나요? — FAQ 리치 결과 종료</a>
@@ -237,10 +206,10 @@ layout_head($page);
         <a href="#faq">자주 묻는 질문</a>
       </nav>
 
-      <div class="prose prose--article reveal">
+      <div class="prose">
         <div class="prose__summary" id="summary">
           <h2>핵심 요약</h2>
-          <ul role="list">
+          <ul>
             <li>AEO(Answer Engine Optimization)는 링크 클릭이 아니라 <strong>답변 자체에 노출되는 것</strong>을 목표로 하는 최적화입니다.</li>
             <li>Google은 2026년 5월 7일부터 FAQ 리치 결과 노출을 중단했으므로, FAQ 스키마를 '검색 결과 확장' 목적으로 붙이는 접근은 더 이상 유효하지 않습니다.</li>
             <li>FAQ 마크업 자체는 페이지에 남겨도 문제가 없으며, 기계가 질문-답변 쌍을 구분해 읽게 하는 용도로는 여전히 의미가 있습니다.</li>
@@ -271,8 +240,8 @@ layout_head($page);
           <details><summary>AEO 작업을 시작하려면 무엇부터 해야 하나요?</summary><div><p>기존 페이지의 도입부를 직답형으로 고쳐 쓰는 일부터 시작하는 것을 권합니다. 새 콘텐츠를 만드는 것보다 비용이 낮고 효과가 빠릅니다. 그다음 Organization·Article 구조화 데이터를 적용하고, 영업에서 실제로 반복된 질문으로 FAQ를 교체합니다. 글로파인드는 이 순서를 기술 SEO 감사와 함께 진행합니다.</p></div></details>
         </section>
         <div class="prose__links">
-          <p class="prose__links-t">함께 보면 좋은 페이지</p>
-          <ul role="list">
+          <p>함께 보면 좋은 페이지</p>
+          <ul>
             <li><a href="/services/seo-geo-aeo/">검색 · AI 최적화 (SEO · GEO · AEO) 서비스</a></li>
             <li><a href="/services/gtm/">해외 진출 전략 수립 — 메시지·키워드 설계</a></li>
             <li><a href="/about/">글로파인드 소개</a></li>
@@ -282,65 +251,27 @@ layout_head($page);
         </div>
         <div class="prose__cta">
           <p>검색과 AI, 두 채널의 &#039;답&#039; 안에 브랜드를 넣습니다.</p>
-          <a href="/#contact" class="arrow">전략 세션 신청 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          <a href="/contact/" class="btn">전략 세션 신청</a>
         </div>
 
       </div>
-    </div>
-  </div>
 </section>
 
 </article>
 
-<section class="ins-related" aria-labelledby="rel-heading">
-  <div class="container">
-    <div class="ins-related__head">
-      <h2 class="t-h2 m-split" id="rel-heading">함께 읽으면 좋은 아티클</h2>
-    </div>
-    <div class="ins-grid">
-  <article class="ins-card reveal" data-cat="SEO · AI 검색">
-    <a href="/insights/geo-complete-guide-2026/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">SEO · AI 검색</span><span class="tag"><time datetime="2026-08-18">2026. 08. 18</time></span></p>
-      <h3><a href="/insights/geo-complete-guide-2026/">2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</a></h3>
-      <p class="ins-card__desc">AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p>
-      <p class="ins-card__foot"><span>12분 읽기</span><a href="/insights/geo-complete-guide-2026/" class="arrow" aria-label="2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="퍼포먼스 광고">
-    <a href="/insights/b2b-ads-lead-quality/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/b2b-ads-lead-quality-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">퍼포먼스 광고</span><span class="tag"><time datetime="2026-08-04">2026. 08. 04</time></span></p>
-      <h3><a href="/insights/b2b-ads-lead-quality/">클릭은 나오는데 문의가 없는 이유 — B2B 해외 광고 타겟·퍼널 진단</a></h3>
-      <p class="ins-card__desc">광고비는 나가는데 바이어 문의가 없다면 소재를 바꾸기 전에 진단부터 해야 합니다. 타겟, 랜딩, 전환 문턱이라는 세 갈래로 원인을 나누고 증상별로 무엇을 확인해 무엇부터 고칠지 실무 순서로 정리했습니다.</p>
-      <p class="ins-card__foot"><span>11분 읽기</span><a href="/insights/b2b-ads-lead-quality/" class="arrow" aria-label="클릭은 나오는데 문의가 없는 이유 — B2B 해외 광고 타겟·퍼널 진단 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-  <article class="ins-card reveal" data-cat="해외 진출 전략">
-    <a href="/insights/market-selection-framework/" class="ins-card__media reveal-media duo" tabindex="-1" aria-hidden="true"><img src="/assets/images/insights/market-selection-framework-hero.webp" alt="" loading="lazy" width="1600" height="900" decoding="async"></a>
-    <div class="ins-card__body">
-      <p class="ins-meta"><span class="tag tag--cyan">해외 진출 전략</span><span class="tag"><time datetime="2026-07-28">2026. 07. 28</time></span></p>
-      <h3><a href="/insights/market-selection-framework/">해외 시장 선정 5단계 프레임워크 — 감이 아니라 점수로 정하는 법</a></h3>
-      <p class="ins-card__desc">어느 나라부터 진출할지는 대표의 감이 아니라 평가표로 정해야 합니다. 시장 매력도와 진입 난이도 2축을 가중치로 점수화하고, 숏리스트 2~3개를 소액으로 검증하는 5단계 절차를 정리했습니다.</p>
-      <p class="ins-card__foot"><span>11분 읽기</span><a href="/insights/market-selection-framework/" class="arrow" aria-label="해외 시장 선정 5단계 프레임워크 — 감이 아니라 점수로 정하는 법 읽기">읽기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></p>
-    </div>
-  </article>
-    </div>
-  </div>
+<section class="cs sub insl" aria-labelledby="rel-heading">
+  <div class="sub__head"><h2 id="rel-heading">함께 읽으면 좋은 아티클</h2></div>
+  <ul class="insl__l">
+    <li data-c="SEO · AI 검색"><a href="/insights/geo-complete-guide-2026/"><img src="/assets/images/insights/geo-complete-guide-2026-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">SEO · AI 검색</p><h3>2026 GEO 완전 가이드: AI가 브랜드를 추천하게 만드는 7가지 전략</h3><p>AI는 링크를 나열하지 않고 답을 만듭니다. 그 답에 브랜드가 인용되게 하려면 SEO와 다른 접근이 필요합니다. AI가 인용 대상을 고르는 방식부터 실행 7단계까지 정리했습니다.</p><p class="tags"><time datetime="2026-08-18">2026. 08. 18</time> · 12분 읽기</p></div></a></li>
+    <li data-c="퍼포먼스 광고"><a href="/insights/b2b-ads-lead-quality/"><img src="/assets/images/insights/b2b-ads-lead-quality-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">퍼포먼스 광고</p><h3>클릭은 나오는데 문의가 없는 이유 — B2B 해외 광고 타겟⁠·​퍼널 진단</h3><p>광고비는 나가는데 바이어 문의가 없다면 소재를 바꾸기 전에 진단부터 해야 합니다. 타겟, 랜딩, 전환 문턱이라는 세 갈래로 원인을 나누고 증상별로 무엇을 확인해 무엇부터 고칠지 실무 순서로 정리했습니다.</p><p class="tags"><time datetime="2026-08-04">2026. 08. 04</time> · 11분 읽기</p></div></a></li>
+    <li data-c="해외 진출 전략"><a href="/insights/market-selection-framework/"><img src="/assets/images/insights/market-selection-framework-hero.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"><div><p class="tags">해외 진출 전략</p><h3>해외 시장 선정 5단계 프레임워크 — 감이 아니라 점수로 정하는 법</h3><p>어느 나라부터 진출할지는 대표의 감이 아니라 평가표로 정해야 합니다. 시장 매력도와 진입 난이도 2축을 가중치로 점수화하고, 숏리스트 2~3개를 소액으로 검증하는 5단계 절차를 정리했습니다.</p><p class="tags"><time datetime="2026-07-28">2026. 07. 28</time> · 11분 읽기</p></div></a></li>
+  </ul>
 </section>
 
-<section class="cta is-dark" aria-labelledby="cta-heading">
-  <div class="container">
-    <div class="cta__grid">
-      <div>
-        <h2 class="t-h2 m-split" id="cta-heading">인사이트를 실행으로 연결합니다.</h2>
-        <p class="reveal">30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
-      </div>
-      <div class="cta__actions reveal-right">
-        <a href="/#contact" class="btn btn--solid">전략 세션 신청 →</a>
-      </div>
-    </div>
-  </div>
+<section class="cs deep ask" aria-labelledby="ask-h">
+  <h2 id="ask-h">인사이트를 실행으로 연결합니다.</h2>
+  <p>30분 전략 상담 · 초기 진단 리포트 제공 · B2B 성공사례 보유</p>
+  <a class="btn" href="/contact/">전략 세션 신청</a>
 </section>
 
 </main>
