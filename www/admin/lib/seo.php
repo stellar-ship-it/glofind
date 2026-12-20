@@ -22,7 +22,7 @@ const SEO_STATIC = [
     ['/cases/appliance/', '사례: 가전', '사례'],
     ['/cases/robot/', '사례: 로봇', '사례'],
     ['/cases/vc/', '사례: 벤처투자', '사례'],
-    ['/cases/kbeauty/', '사례: 화장품', '사례'],
+    ['/cases/kbeauty/', '사례: 뷰티', '사례'],
     ['/cases/ai-search/', '사례: AI 검색 노출', '사례'],
     ['/works/printing/', '홈페이지: 인쇄 장비', '사례'],
     ['/works/gas-sensor/', '홈페이지: 가스 센서', '사례'],

@@ -44,7 +44,7 @@ layout_head($page);
   </section>
   <section class="cs voice" aria-label="고객의 말"><blockquote class="rise"><p>“짧은 기간에 글로벌 프로그램 2개와 국내 프로그램 1개의 SQL급 리드를 요청드렸는데, 체계적인 Meta 광고 전략⁠·​구조 수립으로 목표 리드 123% 이상 달성과 CPL 50% 이상 최적화를 해주셨습니다. 국내 프로그램은 이전 기수 중 최고 리드 수를 달성했습니다.”</p><footer>벤처투자사 프로그램 담당</footer></blockquote></section>
   <section class="cs next" aria-label="다른 사례">
-    <a class="go" href="/cases/kbeauty/"><span>다음 사례 · 화장품 제조</span><strong>새로 나온 화장품 브랜드, <br>5개국 수출 계약</strong></a>
+    <a class="go" href="/cases/kbeauty/"><span>다음 사례 · 뷰티 제조</span><strong>새로 나온 뷰티 브랜드, <br>5개국 수출 계약</strong></a>
     <nav aria-label="사례 이동"><a class="more" href="/cases/robot/">이전 사례</a><a class="more" href="/#cases">목록으로</a></nav>
   </section>
   <section class="cs deep ask" aria-labelledby="ask-h">

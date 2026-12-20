@@ -13,7 +13,7 @@
 
    CSS·JS 를 고치면 ASSET_VER 만 올린다(브라우저 캐시 무효화). */
 
-const ASSET_VER = '20261221e';
+const ASSET_VER = '20261221f';
 const GA4_ID    = 'G-W9BMDKGVHF';
 const GTM_ID    = 'GTM-MDFZTVQ5';
 const META_PIXEL_ID = '1472124075103447';
